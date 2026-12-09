@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e6b63">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PunjabiClips">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>PunjabiClips – revise Punjabi clips</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e6b63'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='Nirmala UI,Raavi,sans-serif'%3E%E0%A8%AA%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f2ea;--panel:#fffdf9;--panel2:#f0ebe1;--ink:#1d1916;--muted:#6d645b;--line:#e6ded2;--line2:#d5cbbb;
+  --accent:#0e6b63;--accent-ink:#fff;--accent-soft:#dcefe9;--gold:#e3a21a;--gold-soft:#fbefd2;--gold-ink:#7a4f00;
+  --red:#b42318;--red-soft:#fde4e1;--blue:#2457c5;
+  --shadow:0 1px 2px rgba(40,30,20,.06),0 6px 20px rgba(40,30,20,.07);
+  --fs:1;
+  --pa:"Nirmala UI","Raavi","Noto Sans Gurmukhi","Mukta Mahee","Anmol Lipi","Noto Nastaliq Urdu",sans-serif;
+  --ui:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"Nirmala UI","Noto Sans Gurmukhi",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141210;--panel:#1c1a17;--panel2:#26221e;--ink:#f0ebe3;--muted:#a69d92;--line:#302c27;--line2:#433d36;
+  --accent:#3cb3a5;--accent-ink:#06201d;--accent-soft:#163430;--gold:#f0b43c;--gold-soft:#3a2f17;--gold-ink:#f3cf83;
+  --red:#f2786c;--red-soft:#3b1d1a;--blue:#7aa5ff;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.3);color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--ui);background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+[lang=pa],.big{font-family:var(--pa)}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.muted{color:var(--muted)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;white-space:nowrap;font-weight:500;transition:background .15s,border-color .15s,filter .15s}
+.btn:hover{background:var(--panel2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--red)}
+.btn.danger:hover{background:var(--red-soft)}
+.btn.sm{height:30px;padding:0 10px;font-size:13px;border-radius:7px}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+.ib{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;border:0;background:transparent;cursor:pointer;color:var(--muted);padding:0;flex:none}
+.ib:hover{background:var(--panel2);color:var(--ink)}
+.ib.danger:hover{color:var(--red);background:var(--red-soft)}
+.ib:disabled{opacity:.3;cursor:default;background:none}
+.pill{display:inline-block;min-width:22px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.24);font-size:12px;font-weight:700;text-align:center}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin:5px 0}
+.chk input{width:16px;height:16px;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent)}
+
+/* top bar */
+.topbar{height:58px;display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
+.brand{display:flex;align-items:center;gap:10px;min-width:204px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--pa);font-size:21px;font-weight:700}
+.brand b{display:block;font-size:15px;letter-spacing:.2px}
+.brand small{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted)}
+.mode-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.mode-dot.browser{background:var(--gold)}
+.search{flex:1;max-width:520px;position:relative}
+.search input{width:100%;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);padding:0 12px 0 36px}
+.search .i{position:absolute;left:11px;top:10px;color:var(--muted)}
+.save-state{font-size:12px;color:var(--muted);white-space:nowrap}
+.save-state.err{color:var(--red);font-weight:600}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* layout + sidebar */
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);flex:1;min-height:0}
+.sidebar{border-right:1px solid var(--line);background:var(--panel);overflow:auto;padding:12px 10px;display:flex;flex-direction:column;gap:2px}
+.nav{display:flex;align-items:center;gap:9px;width:100%;padding:7px 10px;border:0;border-radius:8px;background:transparent;cursor:pointer;text-align:left;min-width:0}
+.nav:hover{background:var(--panel2)}
+.nav.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav .cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav .due-chip{font-size:11px;background:var(--gold-soft);color:var(--gold-ink);padding:0 6px;border-radius:99px;font-weight:600}
+.nav-row{display:flex;align-items:center;gap:2px}
+.nav-row .nav-more{opacity:0}
+.nav-row:hover .nav-more,.nav-more:focus-visible{opacity:1}
+.side-h{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 4px 10px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.side-empty{font-size:12.5px;color:var(--muted);margin:4px 10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c,var(--muted));flex:none}
+.side-foot{margin-top:auto;padding-top:14px}
+.stats{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.stats .row{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);margin-top:4px}
+.stats .row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.stats .streak{font-size:15px;font-weight:700}
+.spark{display:flex;gap:3px;align-items:flex-end;height:30px;margin-top:10px}
+.spark i{flex:1;background:var(--accent);opacity:.75;border-radius:2px;min-height:2px}
+.spark i.zero{background:var(--line2);opacity:1}
+.store-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.45;overflow-wrap:anywhere}
+.store-note.warn{color:var(--gold-ink);background:var(--gold-soft);padding:8px 10px;border-radius:8px}
+.store-note .btn{margin-top:6px}
+
+/* table area */
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.installbar{background:var(--accent-soft);color:var(--ink);padding:8px 10px 8px 14px;display:flex;gap:10px;align-items:center;font-size:13.5px;line-height:1.4}
+.installbar>span{flex:1;display:flex;gap:8px;align-items:center}
+.installbar .i{color:var(--accent)}
+.banner{background:var(--red-soft);color:var(--red);padding:10px 16px;font-weight:600;display:flex;gap:12px;align-items:center}
+.tablebar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;min-height:54px}
+.tablebar h1{font-size:17px;margin:0;font-weight:650;display:flex;align-items:center;gap:8px}
+.tablebar .count{color:var(--muted);font-size:13px}
+.tb-right{margin-left:auto;display:flex;gap:6px;align-items:center}
+.speed{height:30px;border-radius:7px;border:1px solid var(--line2);background:var(--panel);padding:0 4px}
+.bulk{display:flex;align-items:center;gap:6px;background:var(--accent-soft);padding:4px 6px 4px 12px;border-radius:9px;font-size:13px}
+.table-wrap{flex:1;overflow:auto;position:relative}
+table.grid{border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:100%;font-size:calc(14px * var(--fs))}
+.grid th{position:sticky;top:0;z-index:2;background:var(--panel2);text-align:left;font-weight:600;font-size:12.5px;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:none}
+.grid th.sortable{cursor:pointer}
+.grid th.sortable:hover{color:var(--ink)}
+.grid th .si{margin-left:4px;color:var(--accent)}
+.grid th.c-act{padding:4px}
+.grid th.c-sel{padding:9px 4px;text-overflow:clip}
+.resizer{position:absolute;right:0;top:0;bottom:0;width:7px;cursor:col-resize}
+.resizer:hover{background:var(--accent);opacity:.35}
+.grid td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;background:var(--panel);overflow-wrap:anywhere}
+.grid tr:hover td{background:color-mix(in srgb,var(--panel) 80%,var(--panel2))}
+.grid tr.sel td{background:var(--accent-soft)}
+.grid td.cell{cursor:text;white-space:pre-wrap;line-height:1.45;height:40px}
+.grid tr:hover td.cell:empty::after{content:'click to add';color:var(--line2);font-size:12px}
+.grid td.cell:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.grid td.big{font-size:1.22em;line-height:1.5}
+.grid td.editing{padding:0;outline:2px solid var(--accent);outline-offset:-2px}
+.grid td.t-checkbox{cursor:default;text-align:center}
+.editor{display:block;width:100%;min-height:39px;border:0;padding:8px 10px;background:var(--panel);outline:none;resize:vertical;line-height:1.45}
+select.editor{height:39px;cursor:pointer}
+.c-sel,.c-num,.c-act{text-align:center}
+.grid td.c-num{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;padding-top:12px}
+.grid td.c-sel{padding-top:11px}
+.grid td.c-act{padding:5px 4px}
+.grid td.c-clip{white-space:nowrap;padding:5px 8px}
+.clipbtns{display:flex;gap:2px}
+.playbtn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 8px;border-radius:99px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;font-variant-numeric:tabular-nums;font-size:12.5px;vertical-align:middle}
+.playbtn:hover{border-color:var(--accent);color:var(--accent)}
+.playbtn.playing{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.playbtn .i{width:15px;height:15px}
+.c-clip .ib{vertical-align:middle;width:26px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--muted)) 15%,transparent);font-size:.9em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-family:var(--ui)}
+.str{display:inline-flex;align-items:center;gap:2px;margin-top:3px}
+.str i{width:5px;height:12px;border-radius:2px;background:var(--line2)}
+.str em{font-style:normal;font-size:12px;color:var(--muted);margin-left:6px}
+.str.s1 i:nth-child(1){background:var(--red)}
+.str.s2 i:nth-child(-n+2){background:var(--gold)}
+.str.s3 i:nth-child(-n+3){background:#3aa89a}
+.str.s4 i{background:var(--accent)}
+.grid td.c-due{font-size:12.5px;color:var(--muted);padding-top:11px}
+.grid td.c-due.due{color:var(--accent);font-weight:650}
+tr.flash td{animation:flash 2s ease}
+@keyframes flash{0%,45%{background:var(--gold-soft)}}
+.add-row{margin:10px 16px 48px}
+.nomatch{padding:40px;text-align:center;color:var(--muted)}
+.empty{display:grid;place-items:center;padding:50px 20px}
+.empty-card{max-width:560px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:34px 30px;box-shadow:var(--shadow)}
+.empty-art{font-family:var(--pa);font-size:40px;color:var(--accent);font-weight:700}
+.empty-card h2{margin:8px 0}
+.empty-card p{color:var(--muted);line-height:1.55}
+.empty-card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 8px}
+
+/* menu, toast, drop */
+.menu{position:fixed;z-index:1000;min-width:230px;max-width:min(380px,94vw);max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:11px;box-shadow:0 12px 32px rgba(20,15,10,.2);padding:5px}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;background:none;border-radius:7px;cursor:pointer;text-align:left}
+.menu button:hover,.menu button:focus-visible{background:var(--panel2)}
+.menu .danger{color:var(--red)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
+.menu .dot{margin:0 4px}
+.toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:1100;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:#1f1b17;color:#f6f1e9;padding:10px 14px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:14px;align-items:center;font-size:13.5px;max-width:min(600px,92vw)}
+.toast.err{background:#8f1d14}
+body.reviewing .toasts{bottom:auto;top:calc(64px + env(safe-area-inset-top))}
+.toast button{background:none;border:0;color:#f6c55a;font-weight:700;cursor:pointer;padding:0}
+.drop{position:fixed;inset:0;z-index:1200;background:color-mix(in srgb,var(--accent) 22%,transparent);display:grid;place-items:center;pointer-events:none}
+.drop div{background:var(--panel);padding:26px 34px;border-radius:18px;border:3px dashed var(--accent);font-size:18px;font-weight:600}
+
+/* dialogs */
+dialog.dlg{border:0;padding:0;border-radius:16px;background:var(--panel);color:var(--ink);width:min(580px,94vw);box-shadow:0 24px 64px rgba(0,0,0,.28);max-height:92vh}
+dialog.dlg.wide{width:min(860px,96vw)}
+dialog.dlg.small{width:min(430px,94vw)}
+dialog::backdrop{background:rgba(25,18,12,.45)}
+.dlg-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px 6px}
+.dlg-h h2{margin:0;font-size:18px}
+.dlg-b{padding:8px 20px 16px;overflow:auto;max-height:calc(92vh - 136px)}
+.dlg-b h3{font-size:14px;margin:18px 0 6px}
+.dlg-b p{line-height:1.5}
+#askMsg{white-space:pre-line}
+.note-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.note-btns .btn{margin-top:0}
+.dlg-f{display:flex;gap:8px;justify-content:flex-end;align-items:center;padding:12px 20px 16px;border-top:1px solid var(--line)}
+.dlg-f .spacer{flex:1}
+.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}
+.field>span{font-size:12.5px;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea,.txt{height:38px;border:1px solid var(--line2);border-radius:9px;padding:0 11px;background:var(--bg);width:100%}
+.field textarea{height:auto;min-height:60px;padding:8px 11px;resize:vertical}
+.field input[lang=pa],.field textarea[lang=pa]{font-size:17px}
+.field input[type=checkbox]{width:18px;height:18px}
+.fields-h{font-size:12.5px;color:var(--muted);margin:16px 0 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+
+.rec-stage{display:flex;gap:20px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.rec-btn{width:78px;height:78px;border-radius:50%;border:3px solid var(--line2);background:var(--panel);display:grid;place-items:center;cursor:pointer;flex:none}
+.rec-btn .rec-dot{width:34px;height:34px;border-radius:50%;background:#d92d20;transition:all .2s}
+.rec-btn.on{border-color:#d92d20}
+.rec-btn.on .rec-dot{width:26px;height:26px;border-radius:6px}
+.rec-info{flex:1;min-width:0}
+.rec-time{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.rec-time small{font-size:13px;color:var(--muted);font-weight:500}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:var(--accent)}
+.meter.level{height:5px}
+.meter.level i{background:var(--gold);transition:width .08s linear}
+.rec-hint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.rec-preview{display:flex;gap:10px;align-items:center;margin-top:12px}
+.rec-preview audio{flex:1;height:40px;min-width:0}
+
+.trim-media video{width:100%;max-height:300px;border-radius:10px;background:#000;display:block}
+.trim-media audio{width:100%}
+.timeline{position:relative;height:36px;border-radius:9px;background:var(--line);margin:14px 0 4px;cursor:pointer;overflow:hidden}
+.timeline .selr{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--accent) 30%,transparent);border:2px solid var(--accent);border-radius:9px}
+.timeline .ph{position:absolute;top:0;bottom:0;width:2px;background:var(--red);left:0}
+.range-row{display:grid;grid-template-columns:96px 1fr 62px;gap:10px;align-items:center;margin:8px 0}
+.range-row input{accent-color:var(--accent)}
+.range-row output{font-variant-numeric:tabular-nums;text-align:right}
+
+.colrow{display:grid;grid-template-columns:62px minmax(0,1fr) 128px 66px 92px 32px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.colrow .mv{display:flex}
+.colrow .cm-opts{grid-column:2 / -2}
+.colrow .txt{height:34px;border-radius:8px;padding:0 9px}
+.cm-fixed{font-size:13px;color:var(--muted);padding-left:6px}
+.colrow .chk{font-size:12.5px;margin:0}
+.addcol{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:8px}
+.addcol #newColOpts{grid-column:1 / -1}
+
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.swatches button{width:28px;height:28px;border-radius:50%;border:3px solid transparent;cursor:pointer;background:var(--c)}
+.swatches button.on{border-color:var(--ink)}
+
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mode{border:1.5px solid var(--line2);border-radius:12px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;position:relative}
+.mode input{position:absolute;opacity:0;pointer-events:none}
+.mode:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.mode:has(input:focus-visible){outline:2px solid var(--gold)}
+.mode b{font-size:14px}
+.mode small{color:var(--muted);font-size:12px;line-height:1.35}
+.scope{display:flex;flex-wrap:wrap;gap:6px}
+.scope label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line2);border-radius:99px;padding:5px 11px;cursor:pointer;font-size:13px}
+.scope label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.scope small{color:var(--muted)}
+.scope label:has(input:focus-visible){outline:2px solid var(--gold)}
+.vh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.rv-sum{background:var(--gold-soft);color:var(--gold-ink);border-radius:10px;padding:10px 12px;font-weight:600;margin-top:14px}
+.inline-num{display:flex;align-items:center;gap:10px;margin:10px 0}
+.inline-num input{width:84px}
+
+/* review */
+.review{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+.rv-top{display:flex;align-items:center;gap:16px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.rv-progress{flex:1;display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rv-bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.rv-bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.rv-main{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:26px 18px 40px}
+.rv-card{width:min(780px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px 28px 26px}
+.rv-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted);min-height:24px}
+.rv-meta .badge{border:1px solid var(--line2);border-radius:99px;padding:1px 9px}
+.rv-front{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:230px;text-align:center}
+.rv-big{font-size:calc(34px * var(--fs));line-height:1.4;font-weight:600;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+.rv-meaning{font-family:var(--ui);font-size:calc(26px * var(--fs))}
+.rv-ask{color:var(--muted);margin:0;font-size:14px}
+.rv-media{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.rv-play{width:112px;height:112px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 35%,transparent)}
+.rv-play .i{width:46px;height:46px}
+.rv-play.playing{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.rv-video{width:100%;max-height:50vh;border-radius:14px;background:#000;display:block}
+.rv-back{border-top:1px dashed var(--line2);margin-top:16px;padding-top:14px}
+.rv-f{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:4px 0;align-items:baseline}
+.rv-l{font-size:12.5px;color:var(--muted);font-weight:600;text-align:right}
+.rv-v{white-space:pre-wrap;font-size:calc(17px * var(--fs));border-radius:8px;padding:4px 8px;cursor:text;min-height:32px;overflow-wrap:anywhere}
+.rv-v:hover{background:var(--panel2)}
+.rv-v.big{font-size:calc(25px * var(--fs))}
+.rv-v.key{font-size:calc(21px * var(--fs));font-weight:650}
+.rv-v.editing{padding:0}
+.rv-v .editor{border:2px solid var(--accent);border-radius:8px;font-size:inherit}
+.rv-v .add{font-size:13px;color:var(--line2)}
+.rv-shadow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.rv-shadow b{color:var(--ink);font-weight:600;margin-right:4px}
+.rv-actions{width:min(780px,100%);display:flex;gap:10px;justify-content:center;margin-top:18px}
+.rv-actions .reveal{height:52px;padding:0 44px;font-size:16px;border-radius:12px}
+.rate{flex:1;max-width:180px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 8px;border-radius:14px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;position:relative;transition:transform .1s,box-shadow .15s}
+.rate b{font-size:16px}
+.rate small{color:var(--muted);font-size:12px}
+.rate kbd{position:absolute;top:6px;right:9px;font-size:10.5px;color:var(--muted);font-family:inherit}
+.rate.again b{color:var(--red)} .rate.hard b{color:#b7791f} .rate.good b{color:var(--accent)} .rate.easy b{color:var(--blue)}
+.rate:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.rv-keys{color:var(--muted);font-size:12px;margin-top:16px;text-align:center}
+.rv-keys kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-family:inherit;font-size:11px}
+.rv-done{flex:1;display:grid;place-items:center;padding:30px}
+.done-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px;text-align:center;width:min(520px,100%);box-shadow:var(--shadow)}
+.done-art{font-family:var(--pa);font-size:44px;color:var(--accent);font-weight:700}
+.done-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.done-grid div{background:var(--bg);border-radius:12px;padding:10px}
+.done-grid b{display:block;font-size:24px}
+.done-grid span{font-size:12px;color:var(--muted)}
+.done-card .row{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.help h3{margin-top:20px}
+.help ul{padding-left:20px;line-height:1.6;margin:6px 0}
+.help kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-family:inherit;font-size:12px}
+
+/* full view + print */
+#exitFull{display:none}
+body.full .topbar,body.full .sidebar,body.full .add-row{display:none}
+body.full .layout{grid-template-columns:minmax(0,1fr)}
+body.full #exitFull{display:inline-flex}
+body.full .hide-full{display:none}
+body.full table.grid{width:100%!important;table-layout:auto}
+body.full .grid col{width:auto!important}
+body.full .grid .c-sel,body.full .grid .c-act,body.full .resizer{display:none}
+body.full .grid td.cell{height:auto}
+body.full .grid th{white-space:normal}
+/* ---------- phones & small windows ---------- */
+#btnMenu,.only-mobile,.drawer-bg{display:none}
+@media (hover:none){.nav-row .nav-more{opacity:1}.resizer{display:none}}
+@media (max-width:900px){
+  #btnMenu{display:inline-grid}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:fixed;z-index:60;top:0;bottom:0;left:0;width:min(300px,86vw);transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.25);padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  body.drawer .sidebar{transform:none}
+  body.drawer .drawer-bg{display:block;position:fixed;inset:0;z-index:59;background:rgba(25,18,12,.42)}
+  .brand{min-width:0}
+  .brand>div:not(.logo){display:none}
+}
+@media (max-width:700px){
+  body{font-size:15px}
+  input,select,textarea{font-size:16px}
+  .topbar{height:auto;flex-wrap:wrap;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
+  .logo{width:32px;height:32px;font-size:19px}
+  .search{order:10;flex:1 1 100%;max-width:none}
+  .save-state{display:none}
+  .top-actions{gap:6px}
+  .top-actions .btn{padding:0 11px;height:38px}
+  .top-actions .btn>span:not(.pill){display:none}
+  .tablebar{padding:8px 10px;gap:6px;min-height:0}
+  .tablebar h1{font-size:16px}
+  .tb-right{margin-left:0;width:100%;flex-wrap:wrap}
+  .tb-right .btn>span{display:none}
+  #btnPrint,#btnFull,#exitFull{display:none!important}
+  .only-mobile{display:inline-block}
+  #sortSel{flex:1;min-width:0}
+  .bulk{flex-wrap:wrap;width:100%}
+  /* each table row becomes a card */
+  table.grid{display:block;width:auto!important;min-width:0;font-size:calc(15px * var(--fs))}
+  .grid colgroup,.grid thead{display:none}
+  .grid tbody{display:block;padding:10px}
+  .grid tr{display:grid;grid-template-columns:30px minmax(0,1fr) 36px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;padding:6px 8px 4px;box-shadow:var(--shadow)}
+  .grid tr.sel{border-color:var(--accent)}
+  .grid td{display:block;border:0;padding:6px 4px;background:transparent!important}
+  .grid td.c-num{display:none}
+  .grid td.c-sel{grid-column:1;padding:0}
+  .grid td.c-clip{grid-column:2;padding:2px 0}
+  .grid td.c-act{grid-column:3;grid-row:1;padding:0}
+  .grid td.cell,.grid td.c-str,.grid td.c-due{grid-column:1/-1;display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px;align-items:baseline;height:auto;min-height:38px;border-top:1px solid var(--line);padding:8px 4px}
+  .grid td[data-label]::before{content:attr(data-label);font-family:var(--ui);font-size:12px;color:var(--muted);font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+  .grid tr td.cell:empty::after,.grid tr:hover td.cell:empty::after{content:'tap to add';color:var(--line2);font-size:13px;font-family:var(--ui)}
+  .grid td.editing{padding:4px;outline:none}
+  .grid td.editing .editor{border:2px solid var(--accent);border-radius:8px}
+  .grid td.t-checkbox{text-align:left}
+  .grid td.c-str,.grid td.c-due{min-height:32px;padding:5px 4px}
+  .add-row{margin:0 10px 40px}
+  .grid2,.modes{grid-template-columns:1fr}
+  .addcol{grid-template-columns:1fr}
+  .colrow{grid-template-columns:56px minmax(0,1fr) 32px}
+  .colrow [data-cm=del]{grid-column:3;grid-row:1}
+  .colrow .cm-type,.colrow .cm-fixed,.colrow .chk,.colrow .cm-opts{grid-column:2/-1}
+  .colrow>span:empty{display:none}
+  dialog.dlg,dialog.dlg.wide,dialog.dlg.small{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:18px 18px 0 0}
+  .dlg-b{max-height:calc(94dvh - 140px)}
+  .dlg-f{padding-bottom:calc(14px + env(safe-area-inset-bottom));flex-wrap:wrap}
+  .rec-stage{gap:14px;padding:12px}
+  .rec-btn{width:68px;height:68px}
+  .range-row{grid-template-columns:70px 1fr 54px}
+  .rv-top{padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));gap:8px}
+  .rv-top .btn>span{display:none}
+  .rv-main{padding:12px 10px 0}
+  .rv-card{padding:14px 14px 18px;border-radius:16px}
+  .rv-front{min-height:170px}
+  .rv-play{width:96px;height:96px}
+  .rv-big{font-size:calc(28px * var(--fs))}
+  .rv-meaning{font-size:calc(22px * var(--fs))}
+  .rv-f{grid-template-columns:1fr;gap:0;padding:6px 0}
+  .rv-l{text-align:left}
+  .rv-actions{position:sticky;bottom:0;background:var(--bg);gap:6px;margin-top:10px;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+  .rv-actions .reveal{width:100%;padding:0}
+  .rate{padding:10px 4px;border-radius:12px}
+  .rate kbd{display:none}
+  .rate small{font-size:11px}
+  .rv-keys{display:none}
+  .done-card{padding:24px 16px}
+  .empty{padding:24px 12px}
+  .empty-card{padding:24px 16px}
+  .toasts{bottom:calc(14px + env(safe-area-inset-bottom));width:94vw}
+}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--panel2:#eee;--ink:#000;--muted:#555;--line:#ccc;--line2:#bbb;--accent:#0e6b63;--accent-soft:#dcefe9;--gold:#c98a0e;--red:#b42318;color-scheme:light}
+  body{background:#fff;color:#000;display:block;height:auto;overflow:visible}
+  .topbar,.sidebar,.tablebar,.add-row,.toasts,.banner,.grid .c-sel,.grid .c-act,#review,.resizer,.menu{display:none!important}
+  .layout{display:block;height:auto}
+  .table-wrap{overflow:visible}
+  table.grid{width:100%!important;table-layout:auto;font-size:10.5pt}
+  col{width:auto!important}
+  .grid th{position:static;background:#eee!important;color:#000}
+  .grid td{background:#fff!important;height:auto}
+  .grid tr:hover td.cell:empty::after{content:''}
+  .playbtn{border:0;padding:0;background:none!important;color:#000!important}
+  .playbtn .i,.c-clip .ib{display:none}
+  tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px">PunjabiClips needs JavaScript turned on.</p></noscript>
+
+<header class="topbar">
+  <button class="ib" id="btnMenu" aria-label="Show views and categories"></button>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">ਪ</div>
+    <div><b>PunjabiClips</b><small id="modeLine"><i class="mode-dot"></i><span>Starting…</span></small></div>
+  </div>
+  <label class="search"><span id="searchIcon"></span><input id="search" type="search" placeholder="Search Punjabi, meaning, notes…  ( / )" dir="auto" autocomplete="off"></label>
+  <span id="saveState" class="save-state"></span>
+  <div class="top-actions">
+    <button class="btn" id="btnRecord"></button>
+    <button class="btn" id="btnImport"></button>
+    <button class="btn primary" id="btnReview"></button>
+    <button class="ib" id="btnMore" title="More: columns, export, backup, settings" aria-label="More options"></button>
+  </div>
+  <input type="file" id="fileInput" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.opus,.webm,.mp4,.aac,.flac,.mov,.3gp" multiple hidden>
+  <input type="file" id="restoreInput" accept=".zip,application/zip" hidden>
+  <input type="file" id="mergeInput" accept=".zip,application/zip" hidden>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <nav id="views" aria-label="Views"></nav>
+    <div class="side-h"><span>Categories</span><button class="ib" id="btnAddCat" title="New category" aria-label="New category"></button></div>
+    <nav id="cats" aria-label="Categories"></nav>
+    <div class="side-foot"><div id="statsBox" class="stats"></div><div id="storeNote"></div></div>
+  </aside>
+  <main>
+    <div id="banner" class="banner" hidden></div>
+    <div id="installBar" class="installbar" hidden></div>
+    <div class="tablebar">
+      <h1 id="tableTitle"></h1><span id="tableCount" class="count"></span>
+      <div id="bulkBar" class="bulk" hidden>
+        <b id="bulkN"></b>
+        <button class="btn sm" data-bulk="cat">Set category</button>
+        <button class="btn sm" data-bulk="review">Revise these</button>
+        <button class="btn sm" data-bulk="reset">Reset progress</button>
+        <button class="btn sm danger" data-bulk="delete">Delete</button>
+        <button class="btn sm ghost" data-bulk="clear">Clear</button>
+      </div>
+      <div class="tb-right">
+        <select id="sortSel" class="speed only-mobile" aria-label="Sort"></select>
+        <select id="speed" class="speed" title="Playback speed" aria-label="Playback speed">
+          <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option>
+        </select>
+        <button class="btn sm" id="fontDown" title="Smaller text">A−</button>
+        <button class="btn sm" id="fontUp" title="Bigger text">A+</button>
+        <button class="btn sm hide-full" id="btnColumns"></button>
+        <button class="btn sm hide-full" id="btnFull"></button>
+        <button class="btn sm" id="btnPrint" title="Print the table"></button>
+        <button class="btn sm primary" id="exitFull">Exit full view (Esc)</button>
+      </div>
+    </div>
+    <div class="table-wrap" id="tableWrap">
+      <table class="grid" id="grid"><colgroup id="colgroup"></colgroup><thead id="thead"></thead><tbody id="tbody"></tbody></table>
+      <div id="empty" class="empty" hidden></div>
+      <div id="nomatch" class="nomatch" hidden>No clips match this view or search.</div>
+      <button class="btn sm add-row" id="btnAddRow"></button>
+    </div>
+  </main>
+</div>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="drop" class="drop" hidden><div>Drop audio or video clips to add them</div></div>
+<div id="menu" class="menu" hidden role="menu"></div>
+
+<!-- Revision screen -->
+<section id="review" class="review" hidden aria-label="Revision">
+  <div class="rv-top">
+    <button class="btn ghost" data-rv="exit" id="rvExit"></button>
+    <div class="rv-progress"><div class="rv-bar"><i id="rvBar"></i></div><span id="rvCount"></span></div>
+    <select id="rvSpeed" class="speed" title="Playback speed" aria-label="Playback speed">
+      <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option>
+    </select>
+  </div>
+  <div class="rv-main" id="rvMain">
+    <div class="rv-card">
+      <div class="rv-meta" id="rvMeta"></div>
+      <div class="rv-front" id="rvFront"></div>
+      <div class="rv-back" id="rvBack" hidden></div>
+    </div>
+    <div class="rv-actions" id="rvActions"></div>
+    <p class="rv-keys"><kbd>Space</kbd> show answer / replay · <kbd>1</kbd>–<kbd>4</kbd> rate · <kbd>R</kbd> replay · <kbd>M</kbd> record yourself · click any answer to edit it · <kbd>Esc</kbd> end</p>
+  </div>
+  <div class="rv-done" id="rvDone" hidden></div>
+</section>
+
+<!-- Record -->
+<dialog id="dlgRecord" class="dlg">
+  <div class="dlg-h"><h2 id="recTitle">Record a clip</h2><button class="ib" data-close aria-label="Close" id="recX"></button></div>
+  <div class="dlg-b">
+    <div class="rec-stage">
+      <button class="rec-btn" id="recBtn" aria-label="Start or stop recording"><span class="rec-dot"></span></button>
+      <div class="rec-info">
+        <div class="rec-time"><span id="recTime">0.0</span> <small>/ 15 s</small></div>
+        <div class="meter"><i id="recProg"></i></div>
+        <div class="meter level"><i id="recLevel"></i></div>
+        <p class="rec-hint" id="recHint">Press the red button (or Space) and speak. It stops by itself at 15 seconds.</p>
+      </div>
+    </div>
+    <div class="rec-preview" id="recPreview" hidden><audio id="recAudio" controls></audio><button class="btn sm" id="recAgain">Record again</button></div>
+    <div id="recFields"></div>
+  </div>
+  <div class="dlg-f">
+    <button class="btn" data-close>Cancel</button><span class="spacer"></span>
+    <button class="btn" id="recSaveNext" disabled>Save &amp; record next</button>
+    <button class="btn primary" id="recSave" disabled>Save</button>
+  </div>
+</dialog>
+
+<!-- Trim -->
+<dialog id="dlgTrim" class="dlg">
+  <div class="dlg-h"><h2 id="trimTitle">Pick up to 15 seconds</h2><span class="muted" id="trimOf"></span></div>
+  <div class="dlg-b">
+    <p class="muted" id="trimName" style="margin-top:0"></p>
+    <div class="trim-media" id="trimMedia"></div>
+    <div class="timeline" id="trimLine" title="Click to move the selection"><div class="selr" id="trimSel"></div><div class="ph" id="trimPh"></div></div>
+    <div class="range-row"><span>Start at</span><input type="range" id="trimStart" min="0" step="0.1" value="0"><output id="trimStartOut">0.0 s</output></div>
+    <div class="range-row"><span>Length</span><input type="range" id="trimLen" min="1" max="15" step="0.5" value="15"><output id="trimLenOut">15 s</output></div>
+    <p class="muted" id="trimNote" style="font-size:12.5px"></p>
+  </div>
+  <div class="dlg-f">
+    <button class="btn" id="trimSkip">Skip this file</button><span class="spacer"></span>
+    <button class="btn" id="trimPreview">Play selection</button>
+    <button class="btn primary" id="trimUse">Use selection</button>
+  </div>
+</dialog>
+
+<!-- Columns -->
+<dialog id="dlgColumns" class="dlg wide">
+  <div class="dlg-h"><h2>Columns</h2><button class="ib" data-close aria-label="Close" id="colX"></button></div>
+  <div class="dlg-b">
+    <p class="muted" style="margin-top:0">Rename, reorder, hide or delete columns. Changes are saved straight away. Tip: a <b>Dropdown</b> column is a great way to add extra groupings (Topic, Difficulty, Source…), and you can drag the right edge of any column header to resize it.</p>
+    <div id="colList"></div>
+    <h3>Add a column</h3>
+    <div class="addcol">
+      <input class="txt" id="newColName" placeholder="Column name, e.g. Example sentence" dir="auto">
+      <select class="txt" id="newColType"></select>
+      <button class="btn primary" id="newColAdd">Add column</button>
+      <input class="txt" id="newColOpts" placeholder="Dropdown options, separated by commas (e.g. Easy, Medium, Hard)" hidden>
+    </div>
+    <h3>Revision columns</h3>
+    <label class="chk"><input type="checkbox" id="optShowSrs"> Show the “Strength” and “Next revision” columns</label>
+  </div>
+  <div class="dlg-f"><button class="btn primary" data-close>Done</button></div>
+</dialog>
+
+<!-- Category -->
+<dialog id="dlgCat" class="dlg small">
+  <div class="dlg-h"><h2 id="catTitle">New category</h2></div>
+  <div class="dlg-b">
+    <label class="field"><span>Name</span><input id="catName" dir="auto" placeholder="e.g. Greetings, Food, Verbs"></label>
+    <div class="field"><span>Colour</span><div class="swatches" id="catColors"></div></div>
+  </div>
+  <div class="dlg-f"><button class="btn danger" id="catDelete">Delete</button><span class="spacer"></span><button class="btn" data-close>Cancel</button><button class="btn primary" id="catOk">Save</button></div>
+</dialog>
+
+<!-- Review setup -->
+<dialog id="dlgReview" class="dlg">
+  <div class="dlg-h"><h2>Start revision</h2><button class="ib" data-close aria-label="Close" id="rsX"></button></div>
+  <div class="dlg-b">
+    <h3 style="margin-top:4px">How do you want to practise?</h3>
+    <div class="modes">
+      <label class="mode"><input type="radio" name="rvmode" value="listen"><b>Listen → meaning</b><small>Hear the clip, recall what it means.</small></label>
+      <label class="mode"><input type="radio" name="rvmode" value="read"><b>Read → meaning</b><small>See the Punjabi text, recall the meaning.</small></label>
+      <label class="mode"><input type="radio" name="rvmode" value="speak"><b>Meaning → Punjabi</b><small>See the meaning, say it in Punjabi, then listen.</small></label>
+    </div>
+    <h3>Which clips?</h3>
+    <div class="scope" id="rsScope"></div>
+    <div class="inline-num"><span>New clips to learn now:</span><input class="txt" type="number" id="rsNew" min="0" max="999"><small class="muted" id="rsNewNote"></small></div>
+    <label class="chk"><input type="checkbox" id="rsMix"> Mix categories together (interleaving – helps you tell similar phrases apart)</label><br>
+    <label class="chk"><input type="checkbox" id="rsAuto"> Play the clip automatically</label><br>
+    <label class="chk"><input type="checkbox" id="rsPractice"><span>Free practice – go through <b>all</b> chosen clips without changing their schedule</span></label>
+    <div class="rv-sum" id="rsSum"></div>
+  </div>
+  <div class="dlg-f"><button class="btn" data-close>Cancel</button><button class="btn primary" id="rsStart">Start</button></div>
+</dialog>
+
+<!-- Settings -->
+<dialog id="dlgSettings" class="dlg">
+  <div class="dlg-h"><h2>Settings</h2><button class="ib" data-close aria-label="Close" id="setX"></button></div>
+  <div class="dlg-b">
+    <div class="grid2">
+      <label class="field"><span>New clips to learn per day</span><input type="number" id="setNew" min="0" max="999"></label>
+      <label class="field"><span>Longest gap between revisions (days)</span><input type="number" id="setMax" min="7" max="3650"></label>
+      <label class="field"><span>Punjabi text column (used in “Read”)</span><select id="setPrompt"></select></label>
+      <label class="field"><span>Meaning column (the answer)</span><select id="setMeaning"></select></label>
+    </div>
+    <label class="field"><span>This device’s name (shown when you merge its file on another device)</span><input id="setDevice" maxlength="40" autocomplete="off"></label>
+    <label class="chk"><input type="checkbox" id="setAuto"> Play the clip automatically during revision</label><br>
+    <label class="chk"><input type="checkbox" id="setSrs"> Show “Strength” and “Next revision” columns in the table</label>
+    <h3>Storage</h3>
+    <div id="setStore" class="muted"></div>
+  </div>
+  <div class="dlg-f"><button class="btn primary" data-close>Done</button></div>
+</dialog>
+
+<!-- Video player -->
+<dialog id="dlgVideo" class="dlg wide">
+  <div class="dlg-h"><h2 id="videoTitle" dir="auto">Clip</h2><button class="ib" data-close aria-label="Close" id="vidX"></button></div>
+  <div class="dlg-b"><video id="videoEl" class="rv-video" controls playsinline></video></div>
+</dialog>
+
+<!-- Ask / confirm -->
+<dialog id="dlgAsk" class="dlg small">
+  <form id="askForm">
+    <div class="dlg-b" style="padding-top:20px"><h2 id="askTitle" style="margin:0 0 6px;font-size:18px"></h2><p id="askMsg" class="muted" style="margin:6px 0 4px"></p><input class="txt" id="askInput" dir="auto" hidden></div>
+    <div class="dlg-f"><button type="button" class="btn" id="askCancel">Cancel</button><button type="submit" class="btn primary" id="askOk">OK</button></div>
+  </form>
+</dialog>
+
+<!-- Help -->
+<dialog id="dlgHelp" class="dlg wide">
+  <div class="dlg-h"><h2>How PunjabiClips works</h2><button class="ib" data-close aria-label="Close" id="helpX"></button></div>
+  <div class="dlg-b help">
+    <h3>Adding clips</h3>
+    <ul>
+      <li><b>Record</b> straight from your microphone – recording stops by itself at 15 seconds.</li>
+      <li><b>Import</b> audio or video files (or drag them onto the window). Anything longer than 15 s opens a trimmer so you can choose the part you want.</li>
+      <li>Drop a file onto a row’s clip cell to replace that row’s clip.</li>
+    </ul>
+    <h3>Editing the table</h3>
+    <ul>
+      <li>Click any cell to edit. <kbd>Enter</kbd> saves and moves down, <kbd>Tab</kbd> moves right, <kbd>Esc</kbd> cancels, <kbd>Shift</kbd>+<kbd>Enter</kbd> adds a new line in long-text cells.</li>
+      <li>With a cell selected you can just start typing, use the arrow keys to move, or press <kbd>Delete</kbd> to clear it.</li>
+      <li>Click a column header to sort. Drag its right edge to resize. Use <b>Columns</b> to add, rename, reorder, hide or delete columns.</li>
+      <li>Categories live in the left sidebar: click one to show only those clips, use the ⋯ next to it to rename, recolour or delete it.</li>
+      <li>Tick rows on the left to set a category, revise, reset or delete several rows at once.</li>
+    </ul>
+    <h3>How revision works</h3>
+    <ul>
+      <li><b>Active recall</b>: you hear (or read) the prompt and try to remember the answer <i>before</i> you reveal it.</li>
+      <li><b>Spaced repetition</b>: after you reveal, rate yourself. <b>Again</b> = forgot (you’ll see it again in this session), <b>Hard</b> = got it with effort, <b>Good</b> = remembered, <b>Easy</b> = instant. Each time you remember a clip, the gap before you see it again grows (for example 2 days → 5 days → 2 weeks → a month → several months). Forget it and it comes back later in the same session, then starts again with short gaps.</li>
+      <li><b>Interleaving</b>: mixing categories makes you tell similar phrases apart, which builds stronger memory than drilling one topic.</li>
+      <li><b>Shadowing</b>: after revealing, press <b>Record myself</b> (or <kbd>M</kbd>) to say the phrase, then compare your version with the original.</li>
+      <li><b>Free practice</b> lets you drill any set of clips (e.g. before a trip) without changing their schedule.</li>
+    </ul>
+    <h3>Phone and syncing</h3>
+    <ul>
+      <li>The same app runs on your Android phone and works with no internet once installed from Chrome (see README.txt). The phone keeps its own copy of your clips.</li>
+      <li>To bring the two copies together: on one device choose <b>⋯ → Export library</b>, send the .zip to the other device (Quick Share or WhatsApp to yourself), then choose <b>⋯ → Merge from another device</b> there. On the phone you can also simply <b>Share</b> the .zip to <b>PunjabiClips</b>. Repeat in the other direction and both have the same list.</li>
+      <li>On the phone you can share WhatsApp voice notes or any audio/video to <b>PunjabiClips</b> to add them as clips.</li>
+      <li>Merging never wipes anything: new clips are added, the newest edit of each cell wins, the newest revision progress wins, columns and categories are combined, and rows you deleted on one device are deleted on the other.</li>
+      <li><b>Restore a backup</b> is different: it replaces everything with the file. Use it only to recover from a lost or broken device.</li>
+    </ul>
+    <h3>Typing Punjabi</h3>
+    <ul>
+      <li>Windows: Settings → Time &amp; language → Language → add <b>Punjabi</b>, then switch keyboards with <kbd>Win</kbd>+<kbd>Space</kbd>. Shahmukhi (right-to-left) text is supported too.</li>
+    </ul>
+    <h3>Where is my data?</h3>
+    <p id="helpStore"></p>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+/* ====================================================================
+   PunjabiClips – single-file app. No internet, no libraries.
+   Storage: a local folder (when started with app.py) or this browser.
+   ==================================================================== */
+const MAX_SEC = 15;
+const HDR = { 'X-PunjabiClips': '1' };
+const COLORS = ['#0e7c72', '#c2410c', '#7c3aed', '#b8860b', '#be185d', '#2563eb', '#15803d', '#9f1239', '#475569', '#0891b2'];
+const COL_TYPES = { text: 'Short text', longtext: 'Long text', number: 'Number', select: 'Dropdown', checkbox: 'Checkbox' };
+const STRENGTH = ['New', 'Learning', 'Young', 'Growing', 'Strong'];
+const DEFAULT_SETTINGS = { newPerDay: 20, maxInterval: 365, autoplay: true, speed: 1, fontScale: 1, showSrs: true, promptCol: 'pa', meaningCol: 'meaning', reviewMode: 'listen', mix: true, lastBackup: 0, lastMerge: 0 };
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s ?? '').normalize('NFC').toLocaleLowerCase();
+const same = (a, b) => String(a ?? '') === String(b ?? '');
+const DAY = 864e5;
+function dayStart(t = Date.now()) { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function addDays(t, n) { const d = new Date(t); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function dateKey(t = Date.now()) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function fmtDur(s) { if (s == null || !isFinite(s)) return ''; s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function fmtDays(n) { if (n <= 0) return 'today'; if (n === 1) return '1 day'; if (n < 45) return n + ' days'; if (n < 365) return Math.round(n / 30) + ' months'; return (n / 365).toFixed(1).replace(/\.0$/, '') + ' years'; }
+
+/* ---------- icons ---------- */
+const P = {
+  play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>',
+  pause: '<rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  upload: '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14"/>',
+  download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  more: '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  columns: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  folder: '<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.5h7.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>',
+  sliders: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  repeat: '<path d="M17 2.5 20.5 6 17 9.5"/><path d="M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5"/><path d="M7 21.5 3.5 18 7 14.5"/><path d="M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  grid: '<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+  tag: '<path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.4"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  print: '<path d="M7 9V3.5h10V9M7 17H4.5V10.5A1.5 1.5 0 0 1 6 9h12a1.5 1.5 0 0 1 1.5 1.5V17H17"/><rect x="7" y="14" width="10" height="7"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>',
+  video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10.5 5-3v9l-5-3z"/>',
+  reset: '<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 3.5v5h5"/>',
+  csv: '<path d="M14 3.5H6.5A1.5 1.5 0 0 0 5 5v14a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h7"/>',
+  edit: '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16z"/>',
+  sync: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/>',
+  menu: '<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+  zip: '<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M12 3.5v2M12 7.5v2M12 11.5v2"/><rect x="10.5" y="14" width="3" height="3" rx=".5"/>',
+};
+const I = new Proxy({}, { get: (_, k) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[k] || ''}</svg>` });
+
+/* ---------- state ---------- */
+const S = { data: null, store: null, view: { type: 'all' }, search: '', sort: { col: null, dir: 1 }, selected: new Set(), flash: new Set(), lastRows: [], pickRow: null };
+
+function defaultData() {
+  return {
+    app: 'PunjabiClips', version: 1, rev: 0,
+    columns: [
+      { id: 'pa', name: 'Punjabi (ਗੁਰਮੁਖੀ)', type: 'text', big: true, width: 200, options: [] },
+      { id: 'translit', name: 'Transliteration', type: 'text', width: 150, options: [] },
+      { id: 'meaning', name: 'Meaning', type: 'longtext', width: 220, options: [] },
+      { id: 'category', name: 'Category', type: 'category', width: 150, options: [] },
+      { id: 'notes', name: 'Notes / example', type: 'longtext', width: 190, options: [] },
+    ],
+    categories: [
+      { id: 'cat_greet', name: 'Greetings', color: COLORS[0] },
+      { id: 'cat_daily', name: 'Everyday phrases', color: COLORS[1] },
+      { id: 'cat_vocab', name: 'Vocabulary', color: COLORS[2] },
+    ],
+    rows: [], settings: { ...DEFAULT_SETTINGS }, stats: { daily: {}, others: {} },
+    device: { id: uid('dev_'), name: '' }, deleted: { rows: {}, cols: {}, cats: {} }, schemaAt: 0,
+  };
+}
+function normalizeData(d) {
+  const base = defaultData();
+  if (!d || typeof d !== 'object') return base;
+  const out = { app: 'PunjabiClips', version: 1, rev: +d.rev || 0 };
+  out.columns = (Array.isArray(d.columns) && d.columns.length ? d.columns : base.columns).filter(c => c && c.id).map(c => ({
+    id: String(c.id), name: String(c.name ?? 'Column'), type: (COL_TYPES[c.type] || c.type === 'category') ? c.type : 'text',
+    options: Array.isArray(c.options) ? c.options.map(String) : [], width: Math.max(70, +c.width || 180), hidden: !!c.hidden, big: !!c.big,
+  }));
+  let seenCat = false;
+  out.columns = out.columns.filter(c => c.type !== 'category' || (!seenCat && (seenCat = true)));
+  if (!seenCat) out.columns.push({ id: 'category', name: 'Category', type: 'category', width: 160, options: [] });
+  out.categories = (Array.isArray(d.categories) ? d.categories : base.categories).filter(c => c && c.id).map((c, i) => ({ id: String(c.id), name: String(c.name ?? 'Category'), color: c.color || COLORS[i % COLORS.length] }));
+  out.rows = (Array.isArray(d.rows) ? d.rows : []).filter(r => r && r.id).map(r => {
+    const updated = +r.updated || +r.added || Date.now(), v = r.v && typeof r.v === 'object' ? r.v : {}, clip = r.clip && r.clip.file ? r.clip : null;
+    return {
+      id: String(r.id), added: +r.added || updated, updated, clip, clipAt: +r.clipAt || (clip ? updated : 0), v,
+      // t = when each cell was last edited (used to merge phone + PC cell by cell)
+      t: r.t && typeof r.t === 'object' ? r.t : Object.fromEntries(Object.keys(v).map(k => [k, updated])),
+      srs: r.srs && typeof r.srs === 'object' && r.srs.due ? r.srs : null, srsReset: +r.srsReset || 0,
+    };
+  });
+  out.settings = { ...DEFAULT_SETTINGS, ...(d.settings || {}) };
+  const st = d.stats || {};
+  out.stats = { daily: (typeof st.daily === 'object' && st.daily) || {}, others: (typeof st.others === 'object' && st.others) || {} };
+  out.device = d.device && d.device.id ? { id: String(d.device.id), name: String(d.device.name || '') } : { id: uid('dev_'), name: '' };
+  const del = d.deleted || {};
+  out.deleted = { rows: { ...(del.rows || {}) }, cols: { ...(del.cols || {}) }, cats: { ...(del.cats || {}) } };
+  out.schemaAt = d.schemaAt != null ? (+d.schemaAt || 0) : 1;   // older libraries count as customised
+  if (d.exportedAt) out.exportedAt = +d.exportedAt;
+  return out;
+}
+
+/* ---------- lookups ---------- */
+const colById = id => S.data.columns.find(c => c.id === id);
+const catCol = () => S.data.columns.find(c => c.type === 'category');
+const catById = id => id ? S.data.categories.find(c => c.id === id) : null;
+const rowById = id => S.data.rows.find(r => r.id === id);
+const visibleCols = () => S.data.columns.filter(c => !c.hidden);
+const rowCat = r => r.v[catCol().id] || '';
+const endToday = () => addDays(dayStart(), 1);
+const isDue = r => !!r.srs && r.srs.due < endToday();
+const isNew = r => !r.srs;
+function strength(r) { if (!r.srs) return 0; const iv = r.srs.interval || 0; return iv < 1 ? 1 : iv < 7 ? 2 : iv < 21 ? 3 : 4; }
+const clipLen = c => c ? (c.end != null ? c.end - (c.start || 0) : c.dur) : null;
+const textCols = () => S.data.columns.filter(c => c.type === 'text' || c.type === 'longtext');
+function newRow(values = {}, useViewCat = true) {
+  const now = Date.now();
+  const r = { id: uid('r_'), added: now, updated: now, clip: null, clipAt: 0, v: { ...values }, t: {}, srs: null, srsReset: 0 };
+  const cc = catCol();
+  if (useViewCat && S.view.type === 'cat' && !r.v[cc.id]) r.v[cc.id] = S.view.id;
+  Object.keys(r.v).forEach(k => { r.t[k] = now; });
+  return r;
+}
+function dayStat(k) {
+  const s = S.data.stats; let r = 0, n = 0;
+  const add = d => { const x = d && d[k]; if (x) { r += x.r || 0; n += x.n || 0; } };
+  add(s.daily); Object.values(s.others || {}).forEach(add);
+  return { r, n };
+}
+function newToday() { return dayStat(dateKey()).n; }
+function newLeftToday() { return Math.max(0, (+S.data.settings.newPerDay || 0) - newToday()); }
+function streak() {
+  let n = 0, t = dayStart();
+  if (!dayStat(dateKey(t)).r) t = addDays(t, -1);
+  while (dayStat(dateKey(t)).r) { n++; t = addDays(t, -1); }
+  return n;
+}
+
+/* ====================================================================
+   STORAGE BACKENDS
+   ==================================================================== */
+const ServerStore = {
+  mode: 'folder',
+  async init() {
+    const r = await fetch('api/ping', { cache: 'no-store' });
+    if (!r.ok) throw new Error('no server');
+    this.info = await r.json();
+    if (this.info.app !== 'PunjabiClips') throw new Error('not our server');
+  },
+  async load() {
+    const r = await fetch('api/data', { cache: 'no-store' });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Could not read your library (HTTP ' + r.status + ').');
+    return j.data;
+  },
+  async save(str, reason) {
+    const h = { ...HDR, 'Content-Type': 'application/json' };
+    if (reason) h['X-Reason'] = reason;
+    const r = await fetch('api/data', { method: 'PUT', headers: h, body: str });
+    if (r.status === 409) { const e = new Error('conflict'); e.conflict = true; throw e; }
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'HTTP ' + r.status);
+    return (await r.json()).rev;
+  },
+  async putClip(blob, ext, name) {
+    const q = new URLSearchParams({ ext });
+    if (name) q.set('name', name);
+    const r = await fetch('api/clips?' + q, { method: 'POST', headers: { ...HDR, 'Content-Type': 'application/octet-stream' }, body: blob });
+    if (!r.ok) throw new Error('Could not save the clip (HTTP ' + r.status + ')');
+    return (await r.json()).file;
+  },
+  async clipSrc(file) { return 'clips/' + encodeURIComponent(file); },
+  async getClip(file) { const r = await fetch('clips/' + encodeURIComponent(file)); if (!r.ok) throw new Error('missing'); return r.blob(); },
+  async delClip(file) { await fetch('api/clips/' + encodeURIComponent(file), { method: 'DELETE', headers: HDR }); },
+  async openFolder() { await fetch('api/open-folder', { method: 'POST', headers: HDR }); },
+  describe() { return `Your clips and table are saved as normal files in this folder:<br><b>${esc(this.info.library)}</b><br>Automatic daily copies of the table go into its <i>backups</i> folder and deleted clips go into <i>trash</i>.`; },
+};
+
+const IdbStore = {
+  mode: 'browser', db: null, urls: new Map(),
+  async init() {
+    if (!window.indexedDB) throw new Error('This browser cannot store data. Please use Chrome or Edge.');
+    this.db = await new Promise((res, rej) => {
+      const q = indexedDB.open('punjabi-clips', 1);
+      q.onupgradeneeded = () => { q.result.createObjectStore('kv'); q.result.createObjectStore('clips'); };
+      q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error || new Error('Browser storage is blocked.'));
+    });
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { /* optional */ }
+  },
+  tx(store, mode, fn) {
+    return new Promise((res, rej) => {
+      const t = this.db.transaction(store, mode); const req = fn(t.objectStore(store));
+      t.oncomplete = () => res(req && req.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('Storage full?'));
+    });
+  },
+  async load() { const s = await this.tx('kv', 'readonly', os => os.get('data')); return s ? JSON.parse(s) : null; },
+  async save(str) { await this.tx('kv', 'readwrite', os => os.put(str, 'data')); return null; },
+  async putClip(blob, ext, name) { const file = name || (uid('clip-') + ext); await this.tx('clips', 'readwrite', os => os.put(blob, file)); return file; },
+  async getClip(file) { const b = await this.tx('clips', 'readonly', os => os.get(file)); if (!b) throw new Error('missing'); return b; },
+  async clipSrc(file) { if (!this.urls.has(file)) this.urls.set(file, URL.createObjectURL(await this.getClip(file))); return this.urls.get(file); },
+  async delClip(file) { await this.tx('clips', 'readwrite', os => os.delete(file)); const u = this.urls.get(file); if (u) { URL.revokeObjectURL(u); this.urls.delete(file); } },
+  describe() { return `Browser-only mode: your clips and table are stored <b>inside this browser</b> on this PC. Clearing the browser’s site data would erase them, so use <b>⋯ → Backup everything</b> regularly. To save clips as real files in a folder instead, start the app with <b>Start PunjabiClips.bat</b> (needs Python) and restore your backup there.`; },
+};
+
+async function pickStore() {
+  // Folder mode only when the page comes from app.py on this computer; on a phone (GitHub Pages) use on-device storage
+  if (location.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(location.hostname)) {
+    try { await ServerStore.init(); return ServerStore; } catch (e) { /* fall back */ }
+  }
+  await IdbStore.init();
+  return IdbStore;
+}
+
+/* ---------- saving (debounced, serialized, conflict-safe) ---------- */
+const SV = { timer: null, saving: false, dirty: false, reason: '', conflict: false, failures: 0 };
+function markDirty(reason) {
+  if (reason) SV.reason = reason;
+  SV.dirty = true; setSaveState('Saving…');
+  clearTimeout(SV.timer); SV.timer = setTimeout(flush, 450);
+}
+async function flush() {
+  if (SV.saving || !SV.dirty || SV.conflict) return;
+  SV.saving = true; SV.dirty = false;
+  const reason = SV.reason; SV.reason = '';
+  try {
+    const rev = await S.store.save(JSON.stringify(S.data), reason);
+    if (rev != null) S.data.rev = rev;
+    SV.failures = 0; setSaveState('All changes saved');
+  } catch (e) {
+    SV.dirty = true;
+    if (e.conflict) {
+      SV.conflict = true; setSaveState('Not saved', true);
+      showBanner('This library was changed in another window or tab. Reload to get the latest version (your last change here was not saved).', 'Reload', () => location.reload());
+    } else {
+      SV.failures++;
+      setSaveState('Not saved – retrying', true);
+      if (SV.failures === 2) toast(S.store.mode === 'folder' ? 'Can’t reach PunjabiClips. Is its black window still open? Start it again – your changes will be saved when it is back.' : 'Could not save: ' + e.message, 'err');
+      clearTimeout(SV.timer); SV.timer = setTimeout(flush, Math.min(15000, 2000 * SV.failures));
+    }
+  } finally {
+    SV.saving = false;
+    if (SV.dirty && !SV.conflict && !SV.failures) { clearTimeout(SV.timer); SV.timer = setTimeout(flush, 200); }
+  }
+}
+async function flushNow(reason) {
+  markDirty(reason); clearTimeout(SV.timer);
+  for (let i = 0; i < 100 && SV.saving; i++) await new Promise(r => setTimeout(r, 50));
+  await flush();
+}
+function setSaveState(t, err) { const el = $('#saveState'); el.textContent = t; el.classList.toggle('err', !!err); }
+function showBanner(msg, label, fn) {
+  const b = $('#banner'); b.hidden = false; b.innerHTML = `<span></span>`; b.firstChild.textContent = msg;
+  if (label) { const x = document.createElement('button'); x.className = 'btn sm'; x.textContent = label; x.onclick = fn; b.append(x); }
+}
+window.addEventListener('beforeunload', e => { if (SV.dirty || SV.saving) { flush(); e.preventDefault(); e.returnValue = ''; } });
+
+/* ====================================================================
+   SMALL UI HELPERS
+   ==================================================================== */
+function toast(msg, opts = {}) {
+  if (typeof opts === 'string') opts = { kind: opts };
+  const el = document.createElement('div');
+  el.className = 'toast' + (opts.kind === 'err' ? ' err' : '');
+  el.innerHTML = '<span class="msg"></span>'; el.firstChild.textContent = msg;
+  let closed = false;
+  const close = () => { if (closed) return; closed = true; el.remove(); opts.onClose && opts.onClose(); };
+  if (opts.action) { const b = document.createElement('button'); b.textContent = opts.action.label; b.onclick = () => { opts.action.fn(); close(); }; el.append(b); }
+  $('#toasts').append(el);
+  if (!opts.sticky) setTimeout(close, opts.timeout || (opts.kind === 'err' ? 7000 : 3500));
+  return { update: m => { el.firstChild.textContent = m; }, close };
+}
+function ask({ title, message = '', input, placeholder = '', ok = 'OK', danger = false }) {
+  return new Promise(res => {
+    const d = $('#dlgAsk'), inp = $('#askInput');
+    $('#askTitle').textContent = title; $('#askMsg').textContent = message; $('#askMsg').hidden = !message;
+    inp.hidden = input === undefined; inp.value = input ?? ''; inp.placeholder = placeholder;
+    $('#askOk').textContent = ok; $('#askOk').className = 'btn ' + (danger ? 'danger' : 'primary');
+    let result = null;
+    $('#askForm').onsubmit = e => { e.preventDefault(); result = input === undefined ? true : inp.value; d.close(); };
+    $('#askCancel').onclick = () => d.close();
+    d.onclose = () => res(result);
+    d.showModal();
+    (input === undefined ? $('#askOk') : inp).focus();
+    if (input !== undefined) inp.select();
+  });
+}
+function openMenu(anchor, items) {
+  const m = $('#menu');
+  items = items.filter(Boolean);
+  m.innerHTML = items.map((it, i) => it.sep ? '<hr>' : `<button data-i="${i}" role="menuitem" class="${it.danger ? 'danger' : ''}">${it.html || ''}${it.icon ? I[it.icon] : ''}<span>${esc(it.label)}</span></button>`).join('');
+  m.hidden = false;
+  const r = anchor.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
+  let x = Math.min(r.left, innerWidth - mw - 8), y = r.bottom + 4;
+  if (y + mh > innerHeight - 8) y = Math.max(8, r.top - mh - 4);
+  m.style.left = Math.max(8, x) + 'px'; m.style.top = y + 'px';
+  m.onclick = e => { const b = e.target.closest('button[data-i]'); if (!b) return; closeMenu(); items[+b.dataset.i].fn(); };
+  const first = m.querySelector('button'); first && first.focus({ preventScroll: true });
+}
+function closeMenu() { $('#menu').hidden = true; }
+document.addEventListener('pointerdown', e => { if (!$('#menu').hidden && !e.target.closest('#menu')) closeMenu(); }, true);
+function download(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+function autosize(t) { const f = () => { t.style.height = 'auto'; t.style.height = Math.min(320, t.scrollHeight + 2) + 'px'; }; t.addEventListener('input', f); f(); }
+const tagHtml = (name, color) => `<span class="tag"${color ? ` style="--c:${color}"` : ''}>${color ? '<i class="dot"></i>' : ''}${esc(name)}</span>`;
+function micError(e) {
+  if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) return 'Microphone access is blocked. Click the microphone/lock icon in the address bar, allow the microphone, and try again.';
+  if (e && e.name === 'NotFoundError') return 'No microphone was found. Plug one in (or check Windows sound settings) and try again.';
+  return 'Could not start recording: ' + (e && e.message || e);
+}
+
+/* ====================================================================
+   SIDEBAR
+   ==================================================================== */
+const VIEWS = [
+  { type: 'all', label: 'All clips', icon: 'grid' },
+  { type: 'due', label: 'Due for revision', icon: 'repeat' },
+  { type: 'new', label: 'Not revised yet', icon: 'spark' },
+  { type: 'uncat', label: 'No category', icon: 'tag' },
+];
+function viewMatch(r, v = S.view) {
+  switch (v.type) {
+    case 'due': return isDue(r);
+    case 'new': return isNew(r);
+    case 'uncat': return !catById(rowCat(r));
+    case 'cat': return rowCat(r) === v.id;
+    default: return true;
+  }
+}
+function renderSidebar() {
+  const rows = S.data.rows;
+  $('#views').innerHTML = VIEWS.map(v => {
+    const n = rows.filter(r => viewMatch(r, v)).length;
+    const on = S.view.type === v.type ? ' on' : '';
+    return `<button class="nav${on}" data-view="${v.type}">${I[v.icon]}<span class="lbl">${v.label}</span><span class="cnt">${n}</span></button>`;
+  }).join('');
+  $('#cats').innerHTML = S.data.categories.map(c => {
+    const list = rows.filter(r => rowCat(r) === c.id), due = list.filter(isDue).length;
+    const on = S.view.type === 'cat' && S.view.id === c.id ? ' on' : '';
+    return `<div class="nav-row"><button class="nav${on}" data-view="cat" data-id="${c.id}"><i class="dot" style="--c:${c.color}"></i><span class="lbl" dir="auto">${esc(c.name)}</span>${due ? `<span class="due-chip" title="${due} due">${due}</span>` : ''}<span class="cnt">${list.length}</span></button><button class="ib nav-more" data-catmenu="${c.id}" title="Edit category" aria-label="Edit ${esc(c.name)}">${I.more}</button></div>`;
+  }).join('') || '<p class="side-empty">No categories yet – add one with +</p>';
+
+  const today = dayStat(dateKey());
+  const days = []; for (let i = 13; i >= 0; i--) days.push(dayStat(dateKey(addDays(dayStart(), -i))).r);
+  const max = Math.max(1, ...days), st = streak();
+  const due = rows.filter(isDue).length, fresh = rows.filter(isNew).length, strong = rows.filter(r => strength(r) === 4).length;
+  $('#statsBox').innerHTML = `<div class="streak">${st ? `🔥 ${st}-day streak` : 'Start your streak today'}</div>
+    <div class="row"><span>Revised today</span><b>${today.r}</b></div>
+    <div class="row"><span>Due now</span><b>${due}</b></div>
+    <div class="row"><span>Not revised yet</span><b>${fresh}</b></div>
+    <div class="row"><span>Strong (3+ weeks)</span><b>${strong}</b></div>
+    <div class="spark" title="Answers per day, last 14 days">${days.map(n => `<i class="${n ? '' : 'zero'}" style="height:${Math.max(6, n / max * 100)}%" title="${n}"></i>`).join('')}</div>`;
+
+  const cfg = S.data.settings, fmtD = t => t ? new Date(t).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'never';
+  const old = !cfg.lastBackup || Date.now() - cfg.lastBackup > 7 * DAY;
+  const where = S.store.mode === 'folder' ? 'Saved as files on this PC.' : `Stored on this ${isPhone() ? 'phone' : 'browser'} only.`;
+  $('#storeNote').innerHTML = `<div class="store-note ${S.store.mode === 'browser' && rows.length && old ? 'warn' : ''}">${where}<br>Last export: ${fmtD(cfg.lastBackup)}<br>Last merge: ${fmtD(cfg.lastMerge)}
+    <div class="note-btns"><button class="btn sm" id="sideExport" title="Save everything to one .zip – a backup, or to send to your other device">${I.zip} Export</button><button class="btn sm" id="sideMerge" title="Bring in the .zip exported on your other device">${I.sync} Merge…</button>${S.store.mode === 'folder' ? `<button class="btn sm" id="sideOpenFolder" title="Open library folder">${I.folder}</button>` : ''}</div></div>`;
+  updateTopCounts();
+}
+function updateTopCounts() {
+  const due = S.data.rows.filter(isDue).length, fresh = Math.min(S.data.rows.filter(isNew).length, newLeftToday());
+  const n = due + fresh;
+  $('#btnReview').innerHTML = `${I.repeat}<span>Revise</span>${n ? `<span class="pill">${n}</span>` : ''}`;
+  $('#btnReview').title = `${due} due for revision, ${fresh} new to learn today`;
+}
+
+/* ====================================================================
+   TABLE
+   ==================================================================== */
+const collator = new Intl.Collator(['pa', 'en'], { numeric: true, sensitivity: 'base' });
+function rowText(r) {
+  const cc = catCol();
+  return norm(S.data.columns.map(c => c.type === 'category' ? (catById(r.v[cc.id]) || {}).name : r.v[c.id]).filter(x => x != null && x !== '').join(' \u0001 ') + ' ' + (r.clip ? r.clip.name || '' : ''));
+}
+function sortKey(id) {
+  if (id === '__added') return r => r.added;
+  if (id === '__str') return r => r.srs ? (r.srs.interval || 0) + 1 : 0;
+  if (id === '__due') return r => r.srs ? r.srs.due : null;
+  const c = colById(id); if (!c) return () => null;
+  if (c.type === 'number') return r => { const n = parseFloat(r.v[id]); return isNaN(n) ? null : n; };
+  if (c.type === 'checkbox') return r => r.v[id] ? 1 : 0;
+  if (c.type === 'category') return r => (catById(r.v[id]) || {}).name || null;
+  return r => (r.v[id] == null || r.v[id] === '') ? null : String(r.v[id]);
+}
+function filteredRows() {
+  let rows = S.data.rows.filter(r => viewMatch(r));
+  if (S.search.trim()) { const q = norm(S.search.trim()); rows = rows.filter(r => rowText(r).includes(q)); }
+  if (S.sort.col) {
+    const k = sortKey(S.sort.col), dir = S.sort.dir;
+    rows = rows.map(r => [k(r), r]).sort((a, b) => {
+      if (a[0] == null || b[0] == null) return a[0] == null ? (b[0] == null ? 0 : 1) : -1;
+      return (typeof a[0] === 'number' && typeof b[0] === 'number' ? a[0] - b[0] : collator.compare(String(a[0]), String(b[0]))) * dir;
+    }).map(x => x[1]);
+  }
+  return rows;
+}
+function viewTitle() {
+  if (S.view.type === 'cat') { const c = catById(S.view.id); return c ? `<i class="dot" style="--c:${c.color};width:11px;height:11px"></i><span dir="auto">${esc(c.name)}</span>` : 'Category'; }
+  return esc((VIEWS.find(v => v.type === S.view.type) || VIEWS[0]).label);
+}
+function clipCell(r) {
+  if (!r.clip) return `<div class="clipbtns"><button class="ib" data-act="rec" title="Record a clip for this row">${I.mic}</button><button class="ib" data-act="file" title="Add a clip from a file">${I.upload}</button></div>`;
+  const on = PL.rowId === r.id && !player.paused;
+  return `<button class="playbtn${on ? ' playing' : ''}" data-act="play" title="${esc(r.clip.name || 'Play clip')}">${on ? I.pause : (r.clip.kind === 'video' ? I.video : I.play)}<span>${fmtDur(clipLen(r.clip))}</span></button><button class="ib" data-act="clipmenu" title="Clip options" aria-label="Clip options">${I.more}</button>`;
+}
+function cellHtml(r, c) {
+  const v = r.v[c.id];
+  switch (c.type) {
+    case 'checkbox': return `<input type="checkbox" class="cb" tabindex="-1"${v ? ' checked' : ''} aria-label="${esc(c.name)}">`;
+    case 'category': { const cat = catById(v); return cat ? tagHtml(cat.name, cat.color) : ''; }
+    case 'select': return v ? tagHtml(v) : '';
+    default: return v == null ? '' : esc(v);
+  }
+}
+function strengthHtml(r) {
+  const s = strength(r);
+  const tip = r.srs ? `Gap: ${r.srs.interval} day(s) · ease ${(+r.srs.ease).toFixed(2)} · ${r.srs.reps} review(s)${r.srs.lapses ? ` · forgotten ${r.srs.lapses}×` : ''}` : 'Not revised yet';
+  return `<span class="str s${s}" title="${tip}"><i></i><i></i><i></i><i></i><em>${STRENGTH[s]}</em></span>`;
+}
+function dueText(r) {
+  if (!r.srs) return 'New';
+  const d = Math.round((dayStart(r.srs.due) - dayStart()) / DAY);
+  return d < 0 ? `Overdue ${-d} d` : d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : 'In ' + fmtDays(d);
+}
+function rowHtml(r, i, cols, srs) {
+  const sel = S.selected.has(r.id);
+  let h = `<tr data-id="${r.id}" class="${sel ? 'sel' : ''}${S.flash.has(r.id) ? ' flash' : ''}"><td class="c-sel"><input type="checkbox" class="rowcheck"${sel ? ' checked' : ''} aria-label="Select row"></td><td class="c-num">${i + 1}</td><td class="c-clip">${clipCell(r)}</td>`;
+  for (const c of cols) h += `<td class="cell t-${c.type}${c.big ? ' big' : ''}" data-col="${c.id}" data-label="${esc(c.name)}" tabindex="0" dir="auto"${c.big ? ' lang="pa"' : ''}>${cellHtml(r, c)}</td>`;
+  if (srs) h += `<td class="c-str" data-label="Strength">${strengthHtml(r)}</td><td class="c-due${isDue(r) ? ' due' : ''}" data-label="Next revision">${dueText(r)}</td>`;
+  return h + `<td class="c-act"><button class="ib" data-act="rowmenu" title="Row options" aria-label="Row options">${I.more}</button></td></tr>`;
+}
+function renderTable() {
+  const cols = visibleCols(), srs = S.data.settings.showSrs, rows = filteredRows();
+  S.lastRows = rows;
+  const widths = [36, 44, 112, ...cols.map(c => c.width), ...(srs ? [112, 104] : []), 44];
+  $('#colgroup').innerHTML = widths.map(w => `<col style="width:${w}px">`).join('');
+  $('#grid').style.width = widths.reduce((a, b) => a + b, 0) + 'px';
+  const si = id => S.sort.col === id ? `<span class="si">${S.sort.dir > 0 ? '▲' : '▼'}</span>` : '';
+  const allSel = rows.length > 0 && rows.every(r => S.selected.has(r.id));
+  $('#thead').innerHTML = `<tr><th class="c-sel"><input type="checkbox" id="selAll"${allSel ? ' checked' : ''} aria-label="Select all"></th><th class="c-num sortable" data-sort="__added" title="Sort by date added">#${si('__added')}</th><th>Clip</th>`
+    + cols.map(c => `<th class="sortable" data-sort="${c.id}" title="Click to sort"><span dir="auto">${esc(c.name)}</span>${si(c.id)}<span class="resizer" data-resize="${c.id}"></span></th>`).join('')
+    + (srs ? `<th class="sortable" data-sort="__str">Strength${si('__str')}</th><th class="sortable" data-sort="__due">Next revision${si('__due')}</th>` : '')
+    + `<th class="c-act"><button class="ib" data-act="addcol" title="Add a column" aria-label="Add a column">${I.plus}</button></th></tr>`;
+  $('#tbody').innerHTML = rows.map((r, i) => rowHtml(r, i, cols, srs)).join('');
+  const empty = !S.data.rows.length;
+  $('#empty').hidden = !empty; $('#grid').hidden = empty; $('#btnAddRow').hidden = empty;
+  $('#nomatch').hidden = empty || rows.length > 0;
+  $('#tableTitle').innerHTML = viewTitle();
+  $('#tableCount').textContent = rows.length === S.data.rows.length ? `${rows.length} clip${rows.length === 1 ? '' : 's'}` : `${rows.length} of ${S.data.rows.length}`;
+  renderBulk(); renderSortSel();
+  if (S.flash.size) {
+    const first = $(`#tbody tr[data-id="${[...S.flash][0]}"]`);
+    first && first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    S.flash.clear();
+  }
+}
+function renderSortSel() {
+  const cols = visibleCols().filter(c => c.type !== 'checkbox');
+  const opts = [['', 'Sort: order added'], ['__added|-1', 'Sort: newest first'], ...cols.map(c => [c.id + '|1', `Sort: ${c.name} A→Z`]), ['__due|1', 'Sort: next revision'], ['__str|1', 'Sort: weakest first']];
+  const v = S.sort.col ? `${S.sort.col}|${S.sort.dir}` : '';
+  $('#sortSel').innerHTML = opts.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join('') + (opts.some(o => o[0] === v) ? '' : `<option value="${esc(v)}">Sort: custom</option>`);
+  $('#sortSel').value = v;
+}
+function renderBulk() {
+  for (const id of S.selected) if (!rowById(id)) S.selected.delete(id);
+  const n = S.selected.size;
+  $('#bulkBar').hidden = !n; $('#bulkN').textContent = `${n} selected`;
+}
+function renderAll() { applyPrefs(); renderSidebar(); renderTable(); }
+function applyPrefs() {
+  const st = S.data.settings;
+  document.documentElement.style.setProperty('--fs', st.fontScale);
+  $('#speed').value = String(st.speed); $('#rvSpeed').value = String(st.speed);
+}
+function setView(v) { document.body.classList.remove('drawer'); S.view = v; S.selected.clear(); renderSidebar(); renderTable(); $('#tableWrap').scrollTop = 0; }
+function revealRows(ids) {
+  ids.forEach(id => S.flash.add(id));
+  const vis = filteredRows();
+  if (ids.some(id => !vis.find(r => r.id === id))) { S.search = ''; $('#search').value = ''; if (!ids.every(id => viewMatch(rowById(id)))) S.view = { type: 'all' }; }
+}
+
+/* ---------- cell editing ---------- */
+function makeEditor(col, value, { onCommit, onCancel }, initial) {
+  let ed;
+  if (col.type === 'select' || col.type === 'category') {
+    ed = document.createElement('select');
+    const opts = col.type === 'category' ? [['', '— No category —'], ...S.data.categories.map(c => [c.id, c.name])] : [['', '—'], ...col.options.map(o => [o, o])];
+    if (col.type === 'select' && value && !col.options.includes(value)) opts.push([value, value]);
+    opts.push(['__new', col.type === 'category' ? '＋ New category…' : '＋ New option…']);
+    ed.innerHTML = opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('');
+    ed.value = value || '';
+  } else if (col.type === 'longtext') {
+    ed = document.createElement('textarea'); ed.rows = 2; ed.value = initial ?? value ?? '';
+  } else {
+    ed = document.createElement('input'); ed.type = col.type === 'number' ? 'number' : 'text';
+    if (col.type === 'number') ed.step = 'any';
+    ed.value = initial ?? value ?? '';
+  }
+  ed.className = 'editor'; ed.dir = 'auto'; ed.spellcheck = false;
+  if (col.big) ed.lang = 'pa';
+  let done = false, asking = false;
+  const commit = nav => {
+    if (done) return; done = true;
+    let val = ed.value;
+    if (col.type === 'number') val = val === '' ? '' : Number(val);
+    else if (col.type === 'longtext') val = val.replace(/\s+$/, '');
+    else val = val.trim();
+    onCommit(val, nav);
+  };
+  const cancel = () => { if (done) return; done = true; onCancel(); };
+  ed.addEventListener('blur', () => { if (!asking) commit(); });
+  ed.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel(); }
+    else if (e.key === 'Enter' && !(e.shiftKey && col.type === 'longtext')) { e.preventDefault(); commit(e.shiftKey ? 'up' : 'down'); }
+    else if (e.key === 'Tab') { e.preventDefault(); commit(e.shiftKey ? 'prev' : 'next'); }
+  });
+  if (ed.tagName === 'SELECT') ed.addEventListener('change', async () => {
+    if (ed.value !== '__new') return commit();
+    asking = true;
+    const name = (await ask({ title: col.type === 'category' ? 'New category' : `New option for “${col.name}”`, input: '', placeholder: 'Name', ok: 'Add' }) || '').trim();
+    asking = false;
+    if (!name) { done = true; return onCancel(); }
+    done = true;
+    if (col.type === 'category') { onCommit(addCategory(name).id); renderSidebar(); }
+    else { if (!col.options.includes(name)) { col.options.push(name); touchSchema(); } onCommit(name); }
+  });
+  return ed;
+}
+function mountEditor(host, ed) {
+  host.classList.add('editing'); host.textContent = ''; host.append(ed); ed.focus();
+  if (ed.tagName === 'SELECT') { try { ed.showPicker(); } catch (e) { /* older browsers */ } }
+  else { const n = ed.value.length; try { ed.setSelectionRange(n, n); } catch (e) { /* number inputs */ } }
+  if (ed.tagName === 'TEXTAREA') autosize(ed);
+}
+function setVal(row, col, val) {
+  if (val === '' || val == null || val === false) delete row.v[col.id]; else row.v[col.id] = val;
+  row.updated = Date.now(); (row.t || (row.t = {}))[col.id] = row.updated; markDirty();
+  if (col.type === 'category') renderSidebar();
+}
+function startEdit(td, initial) {
+  if (!td || td.classList.contains('editing')) return;
+  const row = rowById(td.parentElement.dataset.id), col = colById(td.dataset.col);
+  if (!row || !col || col.type === 'checkbox') return;
+  const old = row.v[col.id];
+  const ed = makeEditor(col, old, {
+    onCommit: (val, nav) => {
+      td.classList.remove('editing');
+      if (!same(val, old)) setVal(row, col, val);
+      td.innerHTML = cellHtml(row, col);
+      if (nav) navFrom(td, nav, true);
+    },
+    onCancel: () => { td.classList.remove('editing'); td.innerHTML = cellHtml(row, col); td.focus({ preventScroll: true }); },
+  }, initial);
+  mountEditor(td, ed);
+}
+function navFrom(td, nav, edit) {
+  let target = null;
+  if (nav === 'down' || nav === 'up') {
+    const tr = nav === 'down' ? td.parentElement.nextElementSibling : td.parentElement.previousElementSibling;
+    target = tr && tr.querySelector(`td.cell[data-col="${td.dataset.col}"]`);
+  } else {
+    const all = $$('#tbody td.cell'); target = all[all.indexOf(td) + (nav === 'next' ? 1 : -1)];
+  }
+  if (!target) { td.focus({ preventScroll: true }); return; }
+  target.focus();
+  if (edit && !target.classList.contains('t-checkbox') && !target.classList.contains('t-select') && !target.classList.contains('t-category')) startEdit(target);
+}
+
+/* ---------- column resize ---------- */
+function startResize(e, id) {
+  e.preventDefault(); e.stopPropagation();
+  const col = colById(id), x0 = e.clientX, w0 = col.width;
+  const idx = 3 + visibleCols().findIndex(c => c.id === id);
+  const colEl = $('#colgroup').children[idx], grid = $('#grid'), tw0 = grid.offsetWidth;
+  const move = ev => { col.width = Math.round(Math.min(900, Math.max(70, w0 + ev.clientX - x0))); colEl.style.width = col.width + 'px'; grid.style.width = (tw0 + col.width - w0) + 'px'; };
+  const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); S.justResized = Date.now(); touchSchema(); markDirty(); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up);
+}
+
+/* ---------- row & clip actions ---------- */
+function clipMenu(anchor, row) {
+  openMenu(anchor, [
+    { label: 'Play', icon: 'play', fn: () => playRow(row) },
+    { label: 'Re-record', icon: 'mic', fn: () => openRecorder(row) },
+    { label: 'Replace with a file…', icon: 'upload', fn: () => pickFiles(row) },
+    { label: 'Save a copy of the clip', icon: 'download', fn: () => downloadClip(row) },
+    { sep: true },
+    { label: 'Remove clip from this row', icon: 'trash', danger: true, fn: () => removeClip(row) },
+  ]);
+}
+function rowMenu(anchor, row) {
+  openMenu(anchor, [
+    { label: 'Practise this clip now', icon: 'repeat', fn: () => startSession({ rows: [row], practice: true, mode: S.data.settings.reviewMode, mix: false, autoplay: true }) },
+    { label: 'Reset revision progress', icon: 'reset', fn: () => resetRows([row.id]) },
+    { sep: true },
+    { label: 'Delete row', icon: 'trash', danger: true, fn: () => deleteRows(new Set([row.id])) },
+  ]);
+}
+async function downloadClip(row) {
+  try {
+    const b = await S.store.getClip(row.clip.file);
+    const base = (row.v[S.data.settings.promptCol] || row.clip.name || 'clip').toString().replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[\\/:*?"<>|]+/g, ' ').slice(0, 60).trim() || 'clip';
+    download(b, base + (row.clip.file.match(/\.[a-z0-9]+$/i) || [''])[0]);
+  } catch (e) { toast('That clip file is missing.', 'err'); }
+}
+async function removeClip(row) {
+  if (!await ask({ title: 'Remove this clip?', message: 'The row and its text stay; only the audio/video is removed.' + (S.store.mode === 'folder' ? ' The file goes to the library’s trash folder.' : ''), ok: 'Remove', danger: true })) return;
+  const f = row.clip.file; row.clip = null; row.updated = row.clipAt = Date.now(); markDirty(); renderTable();
+  S.store.delClip(f).catch(() => {});
+}
+function resetRows(ids) {
+  ids.forEach(id => { const r = rowById(id); if (r) { r.srs = null; r.srsReset = Date.now(); } });
+  markDirty(); renderAll(); toast(`Progress reset for ${ids.length} clip${ids.length === 1 ? '' : 's'} – they count as new again.`);
+}
+function deleteRows(ids) {
+  const removed = [];
+  S.data.rows = S.data.rows.filter((r, i) => { if (ids.has(r.id)) { removed.push({ r, i }); return false; } return true; });
+  ids.forEach(id => S.selected.delete(id));
+  const now = Date.now(); removed.forEach(({ r }) => { S.data.deleted.rows[r.id] = now; });
+  markDirty(); renderAll();
+  let undone = false;
+  toast(`Deleted ${removed.length} row${removed.length === 1 ? '' : 's'}`, {
+    timeout: 9000,
+    action: { label: 'Undo', fn: () => { undone = true; removed.forEach(({ r, i }) => { delete S.data.deleted.rows[r.id]; S.data.rows.splice(Math.min(i, S.data.rows.length), 0, r); }); markDirty(); renderAll(); } },
+    onClose: () => { if (!undone) removed.forEach(({ r }) => r.clip && S.store.delClip(r.clip.file).catch(() => {})); },
+  });
+}
+function addRow() {
+  const r = newRow(); S.data.rows.push(r); markDirty(); revealRows([r.id]); renderAll();
+  const td = $(`#tbody tr[data-id="${r.id}"] td.cell`);
+  if (td) { td.scrollIntoView({ block: 'center' }); startEdit(td); }
+}
+function addCategory(name, color) {
+  const cat = { id: uid('cat_'), name, color: color || COLORS[S.data.categories.length % COLORS.length] };
+  S.data.categories.push(cat); touchSchema(); markDirty(); return cat;
+}
+
+/* ====================================================================
+   PLAYBACK
+   ==================================================================== */
+const player = new Audio(); player.preload = 'auto';
+const PL = { rowId: null, start: 0, end: null };
+function bindWindow(m, getWin) {
+  m.addEventListener('play', () => { const w = getWin(); if (w && w.end != null && (m.currentTime >= w.end - 0.05 || m.currentTime < (w.start || 0) - 0.05)) m.currentTime = w.start || 0; });
+  m.addEventListener('timeupdate', () => { const w = getWin(); if (w && w.end != null && m.currentTime >= w.end) m.pause(); });
+}
+bindWindow(player, () => PL.rowId ? PL : null);
+['play', 'pause', 'ended'].forEach(ev => player.addEventListener(ev, refreshPlayIcons));
+function refreshPlayIcons() {
+  $$('#tbody button[data-act=play]').forEach(b => {
+    const r = rowById(b.closest('tr').dataset.id); if (!r || !r.clip) return;
+    const on = PL.rowId === r.id && !player.paused;
+    b.classList.toggle('playing', on);
+    b.firstElementChild.outerHTML = on ? I.pause : (r.clip.kind === 'video' ? I.video : I.play);
+  });
+}
+async function playRow(row) {
+  if (!row || !row.clip) return;
+  if (row.clip.kind === 'video') return openVideo(row);
+  if (PL.rowId === row.id && !player.paused) { player.pause(); return; }
+  try {
+    player.pause();
+    player.src = await S.store.clipSrc(row.clip.file);
+    Object.assign(PL, { rowId: row.id, start: row.clip.start || 0, end: row.clip.end ?? null });
+    player.playbackRate = player.defaultPlaybackRate = S.data.settings.speed;
+    if (PL.start) player.currentTime = PL.start;
+    await player.play();
+  } catch (e) {
+    if (e.name !== 'AbortError') toast(e.message === 'missing' ? 'This clip’s file is missing from storage.' : 'Could not play this clip (' + e.message + ').', 'err');
+  }
+  refreshPlayIcons();
+}
+async function openVideo(row) {
+  player.pause();
+  const d = $('#dlgVideo'), v = $('#videoEl');
+  try { v.src = await S.store.clipSrc(row.clip.file); } catch (e) { return toast('This clip’s file is missing.', 'err'); }
+  v._win = row.clip.end != null ? { start: row.clip.start || 0, end: row.clip.end } : null;
+  v.playbackRate = v.defaultPlaybackRate = S.data.settings.speed;
+  v.currentTime = row.clip.start || 0;
+  $('#videoTitle').textContent = row.v[S.data.settings.promptCol] || row.clip.name || 'Clip';
+  d.showModal(); v.play().catch(() => {});
+}
+
+/* ====================================================================
+   RECORDING
+   ==================================================================== */
+class Recorder {
+  async start({ max = MAX_SEC, onTick, onLevel } = {}) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) throw new Error('this browser can’t record here – please use Chrome or Edge');
+    this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    // AAC/MP4 plays on every phone and PC; Chrome/Edge use it where the computer can encode it, else WebM/Opus
+    const type = ['audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+    this.mr = new MediaRecorder(this.stream, type ? { mimeType: type, audioBitsPerSecond: 64000 } : {});
+    const chunks = [];
+    this.mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    this.done = new Promise(res => {
+      this.mr.onstop = () => {
+        this.cleanup();
+        const t = (this.mr.mimeType || type || 'audio/webm').split(';')[0];
+        res({ blob: new Blob(chunks, { type: t }), dur: Math.min(max, (performance.now() - this.t0) / 1000) });
+      };
+    });
+    try {
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      this.an = this.ctx.createAnalyser(); this.an.fftSize = 1024;
+      this.ctx.createMediaStreamSource(this.stream).connect(this.an);
+    } catch (e) { this.an = null; }
+    this.mr.start(200); this.t0 = performance.now(); this.active = true;
+    const buf = new Float32Array(1024);
+    this.iv = setInterval(() => {
+      const t = (performance.now() - this.t0) / 1000;
+      onTick && onTick(Math.min(t, max));
+      if (this.an && onLevel) { this.an.getFloatTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i]; onLevel(Math.min(1, Math.sqrt(s / buf.length) * 5)); }
+      if (t >= max) this.stop();
+    }, 80);
+  }
+  stop() {
+    if (!this.active) return; this.active = false; clearInterval(this.iv);
+    try { if (this.mr.state !== 'inactive') this.mr.stop(); else this.cleanup(); } catch (e) { this.cleanup(); }
+  }
+  cancel() { this.cancelled = true; this.stop(); }
+  cleanup() { this.stream && this.stream.getTracks().forEach(t => t.stop()); try { this.ctx && this.ctx.close(); } catch (e) { /* closed */ } }
+}
+
+const RD = { rec: null, blob: null, dur: 0, url: null, row: null, busy: false };
+function fieldControl(c, v) {
+  const pa = c.big ? ' lang="pa"' : '';
+  if (c.type === 'longtext') return `<textarea data-f="${c.id}" rows="2" dir="auto"${pa}>${esc(v ?? '')}</textarea>`;
+  if (c.type === 'category') return `<select data-f="${c.id}"><option value="">— No category —</option>${S.data.categories.map(k => `<option value="${k.id}"${k.id === v ? ' selected' : ''}>${esc(k.name)}</option>`).join('')}</select>`;
+  if (c.type === 'select') return `<select data-f="${c.id}"><option value="">—</option>${c.options.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+  if (c.type === 'checkbox') return `<input type="checkbox" data-f="${c.id}"${v ? ' checked' : ''}>`;
+  return `<input type="${c.type === 'number' ? 'number' : 'text'}" data-f="${c.id}" value="${esc(v ?? '')}" dir="auto"${pa} autocomplete="off">`;
+}
+function readFields(host) {
+  const v = {};
+  $$('[data-f]', host).forEach(el => {
+    const c = colById(el.dataset.f); if (!c) return;
+    let x = el.type === 'checkbox' ? el.checked : el.value;
+    if (c.type === 'number') x = x === '' ? '' : Number(x); else if (typeof x === 'string') x = x.trim();
+    if (x !== '' && x !== false) v[c.id] = x;
+  });
+  return v;
+}
+function openRecorder(row = null) {
+  RD.row = row; recReset();
+  $('#recTitle').textContent = row ? 'Record a new clip for this row' : 'Record a new clip';
+  const cc = catCol();
+  $('#recFields').innerHTML = row ? '' : `<p class="fields-h">Details – optional, you can also fill these in later in the table</p><div class="grid2">` +
+    visibleCols().map(c => `<label class="field"${c.type === 'longtext' ? ' style="grid-column:1/-1"' : ''}><span>${esc(c.name)}</span>${fieldControl(c, c.id === cc.id && S.view.type === 'cat' ? S.view.id : '')}</label>`).join('') + '</div>';
+  $('#dlgRecord').showModal();
+  $('#recBtn').focus();
+}
+function recReset() {
+  if (RD.url) URL.revokeObjectURL(RD.url);
+  Object.assign(RD, { blob: null, dur: 0, url: null });
+  $('#recPreview').hidden = true; $('#recAudio').removeAttribute('src');
+  $('#recSave').disabled = $('#recSaveNext').disabled = true;
+  $('#recSaveNext').hidden = !!RD.row;
+  $('#recTime').textContent = '0.0'; $('#recProg').style.width = '0'; $('#recLevel').style.width = '0';
+  $('#recBtn').classList.remove('on');
+  $('#recHint').textContent = 'Press the red button (or Space) and speak. It stops by itself at 15 seconds.';
+}
+async function recToggle() {
+  if (RD.rec && RD.rec.active) { RD.rec.stop(); return; }
+  if (RD.busy) return;
+  recReset();
+  const rec = RD.rec = new Recorder();
+  try {
+    await rec.start({
+      onTick: t => { $('#recTime').textContent = t.toFixed(1); $('#recProg').style.width = (t / MAX_SEC * 100) + '%'; },
+      onLevel: l => { $('#recLevel').style.width = (l * 100) + '%'; },
+    });
+  } catch (e) { toast(micError(e), 'err'); RD.rec = null; return; }
+  $('#recBtn').classList.add('on'); $('#recHint').textContent = 'Recording… press the button (or Space) to stop.';
+  const res = await rec.done;
+  $('#recBtn').classList.remove('on'); $('#recLevel').style.width = '0';
+  if (rec.cancelled) return;
+  if (!res.blob.size || res.dur < 0.3) { $('#recHint').textContent = 'That recording was empty – try again.'; return; }
+  RD.blob = res.blob; RD.dur = res.dur; RD.url = URL.createObjectURL(res.blob);
+  $('#recAudio').src = RD.url; $('#recPreview').hidden = false;
+  $('#recSave').disabled = $('#recSaveNext').disabled = false;
+  $('#recHint').textContent = `Recorded ${res.dur.toFixed(1)} s. Listen back, then save.`;
+  const first = $('#recFields [data-f]'); (first || $('#recSave')).focus();
+}
+async function recSave(next) {
+  if (!RD.blob || RD.busy) return;
+  RD.busy = true; $('#recSave').disabled = $('#recSaveNext').disabled = true;
+  try {
+    const file = await S.store.putClip(RD.blob, extFor(RD.blob), null);
+    const clip = { file, mime: RD.blob.type, kind: 'audio', dur: +RD.dur.toFixed(1), name: 'Recording ' + new Date().toLocaleString() };
+    if (RD.row) {
+      const old = RD.row.clip; RD.row.clip = clip; RD.row.updated = RD.row.clipAt = Date.now();
+      if (old) S.store.delClip(old.file).catch(() => {});
+      markDirty(); renderAll();
+    } else {
+      const r = newRow(readFields($('#recFields')), false); r.clip = clip; r.clipAt = Date.now(); S.data.rows.push(r);
+      markDirty(); revealRows([r.id]); renderAll();
+    }
+    toast('Clip saved');
+    if (next && !RD.row) {
+      const cc = catCol(); const keep = $(`#recFields [data-f="${cc.id}"]`);
+      const keepVal = keep ? keep.value : '';
+      $$('#recFields [data-f]').forEach(el => { if (el.type === 'checkbox') el.checked = false; else el.value = ''; });
+      if (keep) keep.value = keepVal;
+      recReset(); $('#recBtn').focus();
+    } else $('#dlgRecord').close();
+  } catch (e) { toast(e.message, 'err'); $('#recSave').disabled = $('#recSaveNext').disabled = false; }
+  RD.busy = false;
+}
+
+/* ====================================================================
+   IMPORT + TRIM
+   ==================================================================== */
+const MEDIA_RE = /\.(mp3|m4a|wav|ogg|oga|opus|webm|weba|mp4|m4v|aac|flac|mov|3gp|mkv|amr)$/i;
+function extFor(blob, name = '') {
+  const m = /\.([a-z0-9]{1,5})$/i.exec(name); if (m) return '.' + m[1].toLowerCase();
+  const t = (blob.type || '').split(';')[0].toLowerCase();
+  return { 'audio/webm': '.webm', 'video/webm': '.webm', 'audio/ogg': '.ogg', 'audio/mp4': '.m4a', 'video/mp4': '.mp4', 'audio/mpeg': '.mp3', 'audio/wav': '.wav', 'audio/x-wav': '.wav', 'audio/wave': '.wav', 'audio/aac': '.aac', 'video/quicktime': '.mov', 'audio/flac': '.flac' }[t] || '.bin';
+}
+function mediaProbe(url) {
+  return new Promise(res => {
+    const m = document.createElement('video'); m.preload = 'metadata'; m.muted = true;
+    let done = false;
+    const fin = ok => {
+      if (done) return; done = true; clearTimeout(t);
+      const r = ok && isFinite(m.duration) && m.duration > 0 ? { dur: m.duration, video: m.videoWidth > 0 } : null;
+      m.removeAttribute('src'); try { m.load(); } catch (e) { /* ignore */ }
+      res(r);
+    };
+    m.addEventListener('loadedmetadata', () => {
+      if (isFinite(m.duration) && m.duration > 0) fin(true);
+      else { m.addEventListener('durationchange', () => { if (isFinite(m.duration) && m.duration > 0) fin(true); }); m.currentTime = 1e9; }
+    });
+    m.addEventListener('error', () => fin(false));
+    const t = setTimeout(() => fin(true), 12000);
+    m.src = url;
+  });
+}
+function pickFiles(row = null) { S.pickRow = row; const fi = $('#fileInput'); fi.multiple = !row; fi.value = ''; fi.click(); }
+async function importFiles(fileList, row = null) {
+  const files = [...fileList].filter(f => /^(audio|video)\//.test(f.type) || MEDIA_RE.test(f.name));
+  if (!files.length) return toast('No audio or video files found in what you chose.', 'err');
+  if (row) files.length = 1;
+  const added = [], problems = [];
+  const prog = files.length > 1 ? toast(`Adding clips… 0/${files.length}`, { sticky: true }) : null;
+  const pcol = colById(S.data.settings.promptCol);
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    const url = URL.createObjectURL(f);
+    try {
+      const info = await mediaProbe(url);
+      if (!info) { problems.push(f.name + ' (this browser can’t play it)'); continue; }
+      const kind = info.video ? 'video' : 'audio';
+      let blob = f, ext = extFor(f, f.name), mime = f.type || '', dur = info.dur, start = null, end = null;
+      if (dur > MAX_SEC + 0.3) {
+        const sel = await trimDialog(f, url, kind, dur, files.length > 1 ? `${i + 1} of ${files.length}` : '');
+        if (!sel) { problems.push(f.name + ' (skipped)'); continue; }
+        if (kind === 'audio') {
+          try { blob = await trimAudioToWav(f, sel.start, sel.end); ext = '.wav'; mime = 'audio/wav'; dur = sel.end - sel.start; }
+          catch (e) { start = sel.start; end = sel.end; }
+        } else { start = sel.start; end = sel.end; }
+      }
+      const file = await S.store.putClip(blob, ext, null);
+      const clip = { file, mime, kind, dur: +dur.toFixed(1), name: f.name };
+      if (start != null) { clip.start = +start.toFixed(2); clip.end = +end.toFixed(2); }
+      if (row) {
+        const old = row.clip; row.clip = clip; row.updated = row.clipAt = Date.now();
+        if (old) S.store.delClip(old.file).catch(() => {});
+        added.push(row.id);
+      } else {
+        const r = newRow(); r.clip = clip; r.clipAt = Date.now();
+        const base = f.name.replace(/\.[^.]+$/, '').trim();
+        if (pcol && /[਀-੿؀-ۿ]/.test(base)) putVal(r, pcol.id, base);
+        S.data.rows.push(r); added.push(r.id);
+      }
+      markDirty();
+    } catch (e) { problems.push(f.name + ' (' + e.message + ')'); }
+    finally { URL.revokeObjectURL(url); prog && prog.update(`Adding clips… ${i + 1}/${files.length}`); }
+  }
+  prog && prog.close();
+  if (added.length) { if (!row) revealRows(added); else S.flash.add(row.id); renderAll(); }
+  if (added.length) toast(row ? 'Clip replaced' : `Added ${added.length} clip${added.length === 1 ? '' : 's'} – now fill in the text and meaning in the table.`);
+  if (problems.length) toast('Not added: ' + problems.join(', '), { kind: 'err', timeout: 10000 });
+}
+function trimDialog(file, url, kind, dur, ofLabel) {
+  return new Promise(resolve => {
+    const d = $('#dlgTrim'), host = $('#trimMedia');
+    const m = document.createElement(kind === 'video' ? 'video' : 'audio');
+    m.controls = true; m.preload = 'auto'; m.src = url; host.innerHTML = ''; host.append(m);
+    const sIn = $('#trimStart'), lIn = $('#trimLen');
+    const maxLen = Math.min(MAX_SEC, Math.floor(dur * 2) / 2);
+    lIn.max = maxLen; lIn.value = maxLen;
+    let start = 0, len = maxLen, settled = false;
+    const win = () => ({ start, end: start + len });
+    bindWindow(m, () => m._preview ? win() : null);
+    $('#trimTitle').textContent = `This ${kind} is ${fmtDur(dur)} long – pick up to ${MAX_SEC} seconds`;
+    $('#trimOf').textContent = ofLabel; $('#trimName').textContent = file.name;
+    $('#trimNote').textContent = kind === 'audio'
+      ? 'Only the part you choose is saved, as a small WAV file.'
+      : 'The video is kept whole, but the app will only ever play the part you choose.';
+    const ui = () => {
+      start = Math.max(0, Math.min(start, dur - len));
+      sIn.max = Math.max(0, dur - len).toFixed(1); sIn.value = start;
+      $('#trimStartOut').textContent = start.toFixed(1) + ' s';
+      $('#trimLenOut').textContent = len + ' s';
+      $('#trimSel').style.left = (start / dur * 100) + '%'; $('#trimSel').style.width = (len / dur * 100) + '%';
+    };
+    sIn.oninput = () => { start = +sIn.value; ui(); };
+    lIn.oninput = () => { len = +lIn.value; ui(); };
+    $('#trimLine').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); start = (e.clientX - r.left) / r.width * dur - len / 2; ui(); };
+    m.ontimeupdate = () => { $('#trimPh').style.left = (m.currentTime / dur * 100) + '%'; };
+    $('#trimPreview').onclick = () => { m._preview = true; m.currentTime = start; m.play().catch(() => {}); };
+    m.addEventListener('pause', () => { m._preview = false; });
+    const finish = v => { if (settled) return; settled = true; m.pause(); m.removeAttribute('src'); m.load(); host.innerHTML = ''; resolve(v); if (d.open) d.close(); };
+    $('#trimUse').onclick = () => finish(win());
+    $('#trimSkip').onclick = () => finish(null);
+    d.onclose = () => finish(null);
+    ui(); d.showModal();
+  });
+}
+async function trimAudioToWav(blob, start, end) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AC();
+  let audio;
+  try { audio = await ctx.decodeAudioData(await blob.arrayBuffer()); } finally { ctx.close(); }
+  const rate = 32000, len = end - start;
+  const off = new OfflineAudioContext(1, Math.ceil(len * rate), rate);
+  const src = off.createBufferSource(); src.buffer = audio; src.connect(off.destination); src.start(0, start, len);
+  const out = await off.startRendering();
+  return encodeWav(out.getChannelData(0), rate);
+}
+function encodeWav(samples, rate) {
+  const buf = new ArrayBuffer(44 + samples.length * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + samples.length * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true);
+  v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, samples.length * 2, true);
+  for (let i = 0, o = 44; i < samples.length; i++, o += 2) { const s = Math.max(-1, Math.min(1, samples[i])); v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7fff, true); }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+/* ====================================================================
+   COLUMNS & CATEGORIES DIALOGS
+   ==================================================================== */
+function openColumns() { renderColList(); $('#optShowSrs').checked = S.data.settings.showSrs; $('#newColType').innerHTML = Object.entries(COL_TYPES).map(([k, l]) => `<option value="${k}">${l}</option>`).join(''); $('#newColOpts').hidden = true; $('#dlgColumns').showModal(); }
+function renderColList() {
+  const cols = S.data.columns;
+  $('#colList').innerHTML = cols.map((c, i) => `<div class="colrow" data-id="${c.id}">
+    <div class="mv"><button class="ib" data-cm="up" title="Move left"${i === 0 ? ' disabled' : ''}>↑</button><button class="ib" data-cm="down" title="Move right"${i === cols.length - 1 ? ' disabled' : ''}>↓</button></div>
+    <input class="txt cm-name" value="${esc(c.name)}" dir="auto" aria-label="Column name">
+    ${c.type === 'category' ? '<span class="cm-fixed">Category</span>' : `<select class="txt cm-type" aria-label="Column type">${Object.entries(COL_TYPES).map(([k, l]) => `<option value="${k}"${k === c.type ? ' selected' : ''}>${l}</option>`).join('')}</select>`}
+    <label class="chk" title="Show this column in the table"><input type="checkbox" class="cm-vis"${c.hidden ? '' : ' checked'}> Show</label>
+    ${c.type === 'text' || c.type === 'longtext' ? `<label class="chk" title="Use a larger Gurmukhi font for this column"><input type="checkbox" class="cm-big"${c.big ? ' checked' : ''}> <span lang="pa">ਪ</span> big</label>` : '<span></span>'}
+    ${c.type === 'category' ? '<span></span>' : `<button class="ib danger" data-cm="del" title="Delete column" aria-label="Delete column">${I.trash}</button>`}
+    ${c.type === 'select' ? `<input class="txt cm-opts" value="${esc(c.options.join(', '))}" placeholder="Options, separated by commas" dir="auto" aria-label="Dropdown options">` : ''}
+  </div>`).join('');
+}
+function convertType(c, t) {
+  if (t === 'select') c.options = [...new Set([...c.options, ...S.data.rows.map(r => r.v[c.id]).filter(v => v !== '' && v != null && v !== true).map(String)])].slice(0, 300);
+  S.data.rows.forEach(r => {
+    const v = r.v[c.id]; if (v == null || v === '') return;
+    if (t === 'number') { const n = parseFloat(v); if (!isNaN(n)) r.v[c.id] = n; }
+    else if (t === 'checkbox') { if (/^(0|no|false|off|n)$/i.test(String(v))) delete r.v[c.id]; else r.v[c.id] = true; }
+    else if (c.type === 'checkbox') r.v[c.id] = 'Yes';
+    else r.v[c.id] = String(v);
+  });
+  c.type = t; if (t !== 'text' && t !== 'longtext') c.big = false;
+}
+function openCategory(cat = null) {
+  document.body.classList.remove('drawer');
+  const d = $('#dlgCat'); let color = cat ? cat.color : COLORS[S.data.categories.length % COLORS.length];
+  $('#catTitle').textContent = cat ? 'Edit category' : 'New category';
+  $('#catName').value = cat ? cat.name : ''; $('#catDelete').hidden = !cat;
+  const sw = () => { $('#catColors').innerHTML = COLORS.map(c => `<button type="button" style="--c:${c}" data-c="${c}" class="${c === color ? 'on' : ''}" aria-label="Colour ${c}"></button>`).join(''); };
+  sw();
+  $('#catColors').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { color = b.dataset.c; sw(); } };
+  const save = () => {
+    const name = $('#catName').value.trim(); if (!name) { $('#catName').focus(); return; }
+    if (cat) { cat.name = name; cat.color = color; touchSchema(); markDirty(); }
+    else { const c = addCategory(name, color); setView({ type: 'cat', id: c.id }); }
+    d.close(); renderAll();
+  };
+  $('#catOk').onclick = save;
+  $('#catName').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); save(); } };
+  $('#catDelete').onclick = async () => {
+    const cc = catCol(), n = S.data.rows.filter(r => r.v[cc.id] === cat.id).length;
+    d.close();
+    if (!await ask({ title: `Delete “${cat.name}”?`, message: n ? `Its ${n} clip${n === 1 ? '' : 's'} stay in your table, just without a category.` : 'No clips use it.', ok: 'Delete category', danger: true })) return;
+    S.data.categories = S.data.categories.filter(c => c !== cat); S.data.deleted.cats[cat.id] = Date.now(); touchSchema();
+    S.data.rows.forEach(r => { if (r.v[cc.id] === cat.id) putVal(r, cc.id, ''); });
+    if (S.view.type === 'cat' && S.view.id === cat.id) S.view = { type: 'all' };
+    markDirty(); renderAll();
+  };
+  d.showModal(); $('#catName').focus();
+}
+
+/* ====================================================================
+   SETTINGS, EXPORT, BACKUP
+   ==================================================================== */
+function openSettings() {
+  const st = S.data.settings, tc = textCols();
+  $('#setNew').value = st.newPerDay; $('#setMax').value = st.maxInterval;
+  const opt = sel => tc.map(c => `<option value="${c.id}"${c.id === sel ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
+  $('#setPrompt').innerHTML = opt(st.promptCol); $('#setMeaning').innerHTML = opt(st.meaningCol);
+  $('#setAuto').checked = st.autoplay; $('#setSrs').checked = st.showSrs;
+  $('#setDevice').value = S.data.device.name || ''; $('#setDevice').placeholder = deviceName();
+  $('#setStore').innerHTML = S.store.describe();
+  if (S.store.mode === 'browser' && navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(e => { $('#setStore').insertAdjacentHTML('beforeend', `<br>Space used: about ${(e.usage / 1048576).toFixed(1)} MB.`); }).catch(() => {});
+  $('#dlgSettings').showModal();
+}
+function exportCsv() {
+  const cols = visibleCols(), rows = filteredRows();
+  const head = ['#', 'Clip file', 'Clip length (s)', ...cols.map(c => c.name), 'Strength', 'Next revision', 'Added'];
+  const val = (r, c) => c.type === 'category' ? (catById(r.v[c.id]) || {}).name || '' : c.type === 'checkbox' ? (r.v[c.id] ? 'Yes' : '') : r.v[c.id] ?? '';
+  const lines = [head, ...rows.map((r, i) => [i + 1, r.clip ? r.clip.file : '', r.clip ? clipLen(r.clip).toFixed(1) : '', ...cols.map(c => val(r, c)), STRENGTH[strength(r)], r.srs ? dateKey(r.srs.due) : 'New', dateKey(r.added)])];
+  const q = x => { const s = String(x ?? ''); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  download(new Blob(['﻿' + lines.map(l => l.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), `PunjabiClips table ${dateKey()}.csv`);
+  toast(`Exported ${rows.length} row${rows.length === 1 ? '' : 's'} (the current view) – opens in Excel with Gurmukhi intact.`);
+}
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function makeZip(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
+  const d = new Date(), dt = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dd = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of files) {
+    const name = enc.encode(f.name), data = f.data, crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(10, dt, true); h.setUint16(12, dd, true);
+    h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+    parts.push(h.buffer, name, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(12, dt, true); c.setUint16(14, dd, true);
+    c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, offset, true);
+    central.push(c.buffer, name);
+    offset += 30 + name.length + data.length;
+  }
+  const size = central.reduce((s, p) => s + p.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, e.buffer], { type: 'application/zip' });
+}
+async function readZip(blob) {
+  const buf = new Uint8Array(await blob.arrayBuffer()), v = new DataView(buf.buffer);
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('That file is not a .zip backup.');
+  const n = v.getUint16(eocd + 10, true); let p = v.getUint32(eocd + 16, true);
+  const dec = new TextDecoder(), out = new Map();
+  for (let k = 0; k < n; k++) {
+    if (v.getUint32(p, true) !== 0x02014b50) throw new Error('The zip file is damaged.');
+    const method = v.getUint16(p + 10, true), csize = v.getUint32(p + 20, true), nlen = v.getUint16(p + 28, true), xlen = v.getUint16(p + 30, true), clen = v.getUint16(p + 32, true), loc = v.getUint32(p + 42, true);
+    const name = dec.decode(buf.subarray(p + 46, p + 46 + nlen)).replace(/\\/g, '/');
+    p += 46 + nlen + xlen + clen;
+    if (name.endsWith('/')) continue;
+    const start = loc + 30 + v.getUint16(loc + 26, true) + v.getUint16(loc + 28, true);
+    let data = buf.subarray(start, start + csize);
+    if (method === 8) data = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    else if (method !== 0) throw new Error('This zip uses a compression method the app can’t read.');
+    const key = name.replace(/^(?:.*\/)?(data\.json)$/, '$1').replace(/^(?:.*\/)?(clips\/[^/]+)$/, '$1');
+    out.set(key, data);
+  }
+  return out;
+}
+/* ====================================================================
+   SYNC BETWEEN DEVICES
+   Export a .zip on one device, Merge it on the other. Merging never wipes:
+   each cell keeps its newest edit, each clip its newest revision progress,
+   deletions are remembered, and revision stats are kept per device.
+   ==================================================================== */
+function isPhone() { return /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent); }
+function deviceName() { return (S.data.device.name || '').trim() || (S.store.mode === 'folder' ? 'PC' : isPhone() ? 'Phone' : 'Browser'); }
+function touchSchema() { S.data.schemaAt = Date.now(); }
+function putVal(row, colId, val) {
+  if (val === '' || val == null || val === false) delete row.v[colId]; else row.v[colId] = val;
+  row.updated = Date.now(); (row.t || (row.t = {}))[colId] = row.updated;
+}
+function maxDaily(into, from) {
+  for (const [k, x] of Object.entries(from || {})) { const c = into[k] || { r: 0, n: 0 }; into[k] = { r: Math.max(c.r || 0, x.r || 0), n: Math.max(c.n || 0, x.n || 0) }; }
+  return into;
+}
+function mergeList(local, incoming, incomingWins, tomb) {
+  const primary = incomingWins ? incoming : local, secondary = incomingWins ? local : incoming;
+  const ids = new Set(primary.map(x => x.id));
+  return [...primary, ...secondary.filter(x => !ids.has(x.id))].filter(x => x.type === 'category' || !tomb[x.id]).map(x => JSON.parse(JSON.stringify(x)));
+}
+function mergeLibrary(local, inc) {
+  const out = JSON.parse(JSON.stringify(local));
+  const rep = { added: 0, edited: 0, progress: 0, removed: 0, schema: false };
+  for (const k of ['rows', 'cols', 'cats']) for (const [id, ts] of Object.entries(inc.deleted[k] || {})) out.deleted[k][id] = Math.max(out.deleted[k][id] || 0, ts);
+  const T = out.deleted;
+  // columns + categories: union of both; on a clash the side changed most recently wins
+  const fresh = !local.rows.length && !(local.schemaAt > 0);
+  const incWins = fresh || (inc.schemaAt || 0) > (local.schemaAt || 0);
+  const before = JSON.stringify([out.columns, out.categories]);
+  out.columns = mergeList(out.columns, inc.columns, incWins, T.cols);
+  out.categories = mergeList(out.categories, inc.categories, incWins, T.cats);
+  let seenCat = false;
+  out.columns = out.columns.filter(c => c.type !== 'category' || (!seenCat && (seenCat = true)));
+  if (incWins) out.schemaAt = Math.max(out.schemaAt || 0, inc.schemaAt || 0);
+  rep.schema = before !== JSON.stringify([out.columns, out.categories]);
+  // rows
+  const byId = new Map(out.rows.map(r => [r.id, r]));
+  const needClips = [];
+  const srsAt = r => Math.max(r.srs ? r.srs.last || 0 : 0, r.srsReset || 0);
+  for (const b of inc.rows) {
+    const a = byId.get(b.id);
+    if (!a) {
+      if ((T.rows[b.id] || 0) >= b.updated) continue;          // deleted here after its last edit
+      const r = JSON.parse(JSON.stringify(b)); out.rows.push(r); byId.set(r.id, r); rep.added++;
+      if (r.clip) needClips.push(r);
+      continue;
+    }
+    let changed = false;
+    const keys = new Set([...Object.keys(a.v), ...Object.keys(b.v), ...Object.keys(a.t || {}), ...Object.keys(b.t || {})]);
+    for (const k of keys) {
+      const ta = (a.t || {})[k] || 0, tb = (b.t || {})[k] || 0;
+      if (tb > ta) {
+        if (!same(a.v[k], b.v[k])) changed = true;
+        if (b.v[k] == null || b.v[k] === '') delete a.v[k]; else a.v[k] = b.v[k];
+        (a.t || (a.t = {}))[k] = tb;
+      }
+    }
+    if ((b.clipAt || 0) > (a.clipAt || 0)) {
+      const diff = (a.clip ? a.clip.file : '') !== (b.clip ? b.clip.file : '');
+      a.clip = b.clip ? { ...b.clip } : null; a.clipAt = b.clipAt;
+      if (diff) { changed = true; if (a.clip) needClips.push(a); }
+    }
+    if (changed) rep.edited++;
+    a.updated = Math.max(a.updated || 0, b.updated || 0);
+    if (srsAt(b) > srsAt(a)) { a.srs = b.srs ? { ...b.srs } : null; a.srsReset = b.srsReset || 0; rep.progress++; }
+  }
+  const removedRows = [];
+  out.rows = out.rows.filter(r => { const t = T.rows[r.id]; if (t && t >= (r.updated || 0)) { removedRows.push(r); return false; } return true; });
+  rep.removed = removedRows.length;
+  // revision stats: one bucket per device, combined by maximum so syncing twice never double-counts
+  const mine = out.device.id;
+  const addBucket = (id, daily) => { if (id && id !== mine) out.stats.others[id] = maxDaily(out.stats.others[id] || {}, daily); };
+  addBucket(inc.device.id, inc.stats.daily);
+  for (const [id, d] of Object.entries(inc.stats.others || {})) addBucket(id, d);
+  const cutoff = Date.now() - 400 * DAY;
+  for (const k of ['rows', 'cols', 'cats']) for (const [id, ts] of Object.entries(T[k])) if (ts < cutoff) delete T[k][id];
+  return { data: out, rep, needClips, removedRows };
+}
+async function mergeFromZip(file) {
+  let entries, inc;
+  try { entries = await readZip(file); } catch (e) { return toast(e.message, 'err'); }
+  const dj = entries.get('data.json');
+  if (!dj) return toast('No data.json inside – this is not a PunjabiClips file.', 'err');
+  try { inc = normalizeData(JSON.parse(new TextDecoder().decode(dj))); } catch (e) { return toast('That file’s data.json is damaged.', 'err'); }
+  if (inc.device.id === S.data.device.id) return toast('That file was exported from this same device, so there is nothing new in it. Export on your other device and merge that file here.', { kind: 'err', timeout: 10000 });
+  const first = mergeLibrary(S.data, inc), r0 = first.rep;
+  const from = (inc.device.name || 'your other device') + (inc.exportedAt ? ` (exported ${new Date(inc.exportedAt).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })})` : '');
+  const nothing = !r0.added && !r0.edited && !r0.progress && !r0.removed && !r0.schema;
+  const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  if (!nothing && !await ask({
+    title: 'Merge this file?',
+    message: `From ${from}:\n• ${pl(r0.added, 'new clip')}\n• ${pl(r0.edited, 'row')} with newer edits\n• ${pl(r0.progress, 'row')} with newer revision progress\n• ${pl(r0.removed, 'row')} deleted there${r0.schema ? '\n• changes to columns or categories' : ''}\n\nEverything else on this device stays as it is.`,
+    ok: 'Merge',
+  })) return;
+  const t = toast('Merging…', { sticky: true }); const fileMap = new Map(); let missing = 0;
+  try {
+    for (let i = 0; i < first.needClips.length; i++) {
+      const c = first.needClips[i].clip; if (fileMap.has(c.file)) continue;
+      const bytes = entries.get('clips/' + c.file);
+      if (!bytes) { missing++; continue; }
+      fileMap.set(c.file, await S.store.putClip(new Blob([bytes], { type: c.mime || '' }), extFor({ type: c.mime || '' }, c.file), c.file));
+      t.update(`Merging clips… ${i + 1}/${first.needClips.length}`);
+    }
+  } catch (e) { t.close(); return toast('Merge stopped: ' + e.message + ' – nothing was changed.', 'err'); }
+  // merge again against the very latest data, in case something was edited while clips were copied
+  const fin = mergeLibrary(S.data, inc);
+  fin.needClips.forEach(r => { if (fileMap.has(r.clip.file)) r.clip.file = fileMap.get(r.clip.file); });
+  fin.data.rev = S.data.rev; fin.data.settings.lastMerge = Date.now();
+  S.data = fin.data; S.selected.clear();
+  await flushNow('merge'); renderAll(); t.close();
+  const used = new Set(S.data.rows.filter(r => r.clip).map(r => r.clip.file));
+  fin.removedRows.forEach(r => { if (r.clip && !used.has(r.clip.file)) S.store.delClip(r.clip.file).catch(() => {}); });
+  const r1 = fin.rep;
+  toast(nothing ? `Already up to date with ${inc.device.name || 'that device'}.` : `Merged: ${r1.added} new, ${r1.edited} edited, ${r1.progress} progress updates, ${r1.removed} deleted.${missing ? ` ${missing} clip files were missing from the zip.` : ''}`, { timeout: 7000 });
+}
+async function exportZip() {
+  const snap = JSON.parse(JSON.stringify(S.data));
+  snap.exportedAt = Date.now(); snap.device.name = deviceName();
+  const files = [{ name: 'data.json', data: new TextEncoder().encode(JSON.stringify(snap, null, 1)) }];
+  const clips = [...new Set(S.data.rows.filter(r => r.clip).map(r => r.clip.file))];
+  const t = toast('Preparing export…', { sticky: true }); let missing = 0;
+  for (let i = 0; i < clips.length; i++) {
+    try { files.push({ name: 'clips/' + clips[i], data: new Uint8Array(await (await S.store.getClip(clips[i])).arrayBuffer()) }); }
+    catch (e) { missing++; }
+    t.update(`Preparing export… ${i + 1}/${clips.length} clips`);
+  }
+  const blob = makeZip(files), d = new Date();
+  const fname = `PunjabiClips ${deviceName().replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'export'} ${dateKey()} ${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}.zip`;
+  download(blob, fname);
+  t.close();
+  S.data.settings.lastBackup = Date.now(); markDirty(); renderSidebar();
+  const file = new File([blob], fname, { type: 'application/zip' });
+  let canShare = false;
+  try { canShare = isPhone() && !!navigator.canShare && navigator.canShare({ files: [file] }); } catch (e) { canShare = false; }
+  toast(isPhone()
+    ? `Saved “${fname}” (${(blob.size / 1048576).toFixed(1)} MB) in Downloads. Send it to your PC with Quick Share or WhatsApp (My Files → Downloads → long-press the file → Share), then on the PC choose ⋯ → Merge from another device.`
+    : `Saved “${fname}” (${(blob.size / 1048576).toFixed(1)} MB, ${clips.length - missing} clips) to Downloads. Move it to your phone (Quick Share or WhatsApp), then in the phone app tap ⋯ → Merge from another device – or just share the file to PunjabiClips.`, {
+    timeout: 14000, action: canShare ? { label: 'Share…', fn: () => navigator.share({ files: [file], title: 'PunjabiClips library' }).catch(() => {}) } : null,
+  });
+}
+async function restoreZip(file) {
+  let entries, data;
+  try { entries = await readZip(file); } catch (e) { return toast(e.message, 'err'); }
+  const dj = entries.get('data.json');
+  if (!dj) return toast('No data.json inside – this is not a PunjabiClips backup.', 'err');
+  try { data = normalizeData(JSON.parse(new TextDecoder().decode(dj))); } catch (e) { return toast('The backup’s data.json is damaged.', 'err'); }
+  const withClip = data.rows.filter(r => r.clip);
+  const ok = await ask({
+    title: 'Restore this backup?',
+    message: `Your current table (${S.data.rows.length} rows) will be replaced by the backup (${data.rows.length} rows, ${withClip.length} clips).` + (S.store.mode === 'folder' ? ' A copy of the current table is kept in the backups folder.' : ' Make a backup of the current table first if you might need it.'),
+    ok: 'Restore', danger: true,
+  });
+  if (!ok) return;
+  const t = toast('Restoring…', { sticky: true }); let missing = 0;
+  try {
+    for (let i = 0; i < withClip.length; i++) {
+      const r = withClip[i], bytes = entries.get('clips/' + r.clip.file);
+      if (!bytes) { missing++; continue; }
+      r.clip.file = await S.store.putClip(new Blob([bytes], { type: r.clip.mime || '' }), extFor({ type: r.clip.mime || '' }, r.clip.file), r.clip.file);
+      t.update(`Restoring clips… ${i + 1}/${withClip.length}`);
+    }
+  } catch (e) { t.close(); return toast('Restore stopped: ' + e.message, 'err'); }
+  const mine = S.data.device;
+  if (data.device.id !== mine.id) {   // keep this device's identity; file the backup's stats under its own device
+    const o = data.stats.others; o[data.device.id] = maxDaily(o[data.device.id] || {}, data.stats.daily);
+    data.stats.daily = o[mine.id] || {}; delete o[mine.id];
+  }
+  data.device = mine;
+  data.rev = S.data.rev; data.settings.lastBackup = Date.now();
+  S.data = data; S.selected.clear(); S.view = { type: 'all' }; S.sort = { col: null, dir: 1 };
+  await flushNow('restore'); renderAll(); t.close();
+  toast(`Restored ${data.rows.length} rows${missing ? ` – ${missing} clip files were missing from the zip` : ''}.`, { timeout: 6000 });
+}
+function toggleFull(on = !document.body.classList.contains('full')) { document.body.classList.toggle('full', on); $('#tableWrap').scrollLeft = 0; }
+
+/* ====================================================================
+   SPACED REPETITION (SM-2 style, day based)
+   ==================================================================== */
+function schedule(srs, rating, now = Date.now()) {
+  const s = srs ? { ...srs } : { interval: 0, ease: 2.5, reps: 0, lapses: 0 };
+  const max = +S.data.settings.maxInterval || 365;
+  let iv = +s.interval || 0, ease = +s.ease || 2.5;
+  // gaps in days: Hard < Good < Easy, always
+  const good = iv < 1 ? 2 : Math.max(iv + 1, Math.round(iv * ease));
+  if (rating === 1) { if (iv >= 1) s.lapses = (s.lapses || 0) + 1; ease = Math.max(1.3, ease - 0.2); iv = 0; }
+  else if (rating === 2) { ease = Math.max(1.3, ease - 0.15); iv = iv < 1 ? 1 : Math.min(good - 1, Math.max(iv + 1, Math.round(iv * 1.2))); iv = Math.max(1, iv); }
+  else if (rating === 3) iv = good;
+  else { iv = iv < 1 ? 4 : Math.max(good + 2, Math.round(iv * (ease + 0.15) * 1.3)); ease += 0.15; }
+  s.interval = Math.min(max, iv); s.ease = +ease.toFixed(2); s.reps = (s.reps || 0) + 1; s.last = now;
+  s.due = addDays(dayStart(now), s.interval);
+  return s;
+}
+
+const R = { queue: [], i: 0, revealed: false, practice: false, mode: 'listen', counts: { 1: 0, 2: 0, 3: 0, 4: 0 }, reviewed: 0, t0: 0, media: null, myRec: null, myUrl: null, myAudio: new Audio(), newCounted: new Set(), autoplay: true };
+function hasContent(r, mode) {
+  const st = S.data.settings;
+  if (mode === 'speak') return !!(r.v[st.meaningCol]);
+  if (mode === 'read') return !!(r.v[st.promptCol] || r.clip);
+  return !!(r.clip || r.v[st.promptCol]);
+}
+function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+const RS = { cats: new Set(), selected: null };
+function openReviewSetup({ selected = null } = {}) {
+  document.body.classList.remove('drawer');
+  const st = S.data.settings;
+  RS.selected = selected;
+  if (!selected) {
+    RS.cats = new Set(S.view.type === 'cat' ? [S.view.id] : [...S.data.categories.map(c => c.id), '__none']);
+  }
+  $$('input[name=rvmode]').forEach(x => { x.checked = x.value === st.reviewMode; });
+  $('#rsNew').value = newLeftToday(); $('#rsMix').checked = st.mix; $('#rsAuto').checked = st.autoplay; $('#rsPractice').checked = !!selected;
+  renderScope(); updateSetupSummary();
+  $('#dlgReview').showModal();
+}
+function scopeRows() {
+  if (RS.selected) return RS.selected.map(rowById).filter(Boolean);
+  return S.data.rows.filter(r => { const c = catById(rowCat(r)); return RS.cats.has(c ? c.id : '__none'); });
+}
+function renderScope() {
+  if (RS.selected) { $('#rsScope').innerHTML = `<span class="muted">Only the ${RS.selected.length} row${RS.selected.length === 1 ? '' : 's'} you selected.</span>`; return; }
+  const items = [...S.data.categories.map(c => ({ id: c.id, name: c.name, color: c.color })), { id: '__none', name: 'No category', color: '' }];
+  $('#rsScope').innerHTML = items.map(it => {
+    const list = S.data.rows.filter(r => (catById(rowCat(r)) || { id: '__none' }).id === it.id);
+    if (!list.length && it.id === '__none') return '';
+    return `<label><input type="checkbox" class="vh" value="${it.id}"${RS.cats.has(it.id) ? ' checked' : ''}>${it.color ? `<i class="dot" style="--c:${it.color}"></i>` : ''}<span dir="auto">${esc(it.name)}</span><small>${list.filter(isDue).length} due · ${list.length}</small></label>`;
+  }).join('');
+}
+function setupOpts() {
+  return {
+    mode: ($('input[name=rvmode]:checked') || { value: 'listen' }).value,
+    newLimit: Math.max(0, +$('#rsNew').value || 0),
+    mix: $('#rsMix').checked, autoplay: $('#rsAuto').checked, practice: $('#rsPractice').checked,
+  };
+}
+function buildQueue(o, pool) {
+  pool = pool.filter(r => hasContent(r, o.mode));
+  if (o.practice) return shuffle(pool);
+  const due = pool.filter(isDue), fresh = pool.filter(isNew).slice(0, o.newLimit);
+  return o.mix ? shuffle([...due, ...fresh]) : [...shuffle(due), ...fresh];
+}
+function updateSetupSummary() {
+  const o = setupOpts(), pool = scopeRows(), q = buildQueue(o, pool);
+  const skipped = pool.length - pool.filter(r => hasContent(r, o.mode)).length;
+  const due = q.filter(isDue).length, fresh = q.filter(isNew).length;
+  $('#rsNewNote').textContent = `${pool.filter(isNew).length} not revised yet in this selection · daily limit ${S.data.settings.newPerDay}`;
+  $('#rsSum').textContent = (o.practice ? `${q.length} clip${q.length === 1 ? '' : 's'} to practise (schedule won’t change)` : q.length ? `${due} due + ${fresh} new = ${q.length} clip${q.length === 1 ? '' : 's'}` : 'Nothing due right now. Tick “Free practice” to drill these clips anyway, or add new ones.')
+    + (skipped && o.mode === 'speak' ? ` · ${skipped} without a meaning are skipped` : skipped ? ` · ${skipped} empty rows skipped` : '');
+  $('#rsStart').disabled = !q.length;
+}
+function startFromSetup() {
+  const o = setupOpts();
+  Object.assign(S.data.settings, { reviewMode: o.mode, mix: o.mix, autoplay: o.autoplay }); markDirty();
+  const q = buildQueue(o, scopeRows());
+  $('#dlgReview').close();
+  startSession({ ...o, queue: q });
+}
+function startSession({ queue, rows, practice, mode, mix, autoplay }) {
+  if (!queue) queue = buildQueue({ mode, practice, mix, newLimit: 999 }, rows);
+  if (!queue.length) return toast('Nothing to revise with those settings.', 'err');
+  player.pause(); closeMenu();
+  Object.assign(R, { queue: [...queue], i: 0, practice: !!practice, mode: mode || 'listen', counts: { 1: 0, 2: 0, 3: 0, 4: 0 }, reviewed: 0, t0: Date.now(), newCounted: new Set(), autoplay: autoplay !== false, total: queue.length });
+  $('#review').hidden = false; $('#rvDone').hidden = true; $('#rvMain').hidden = false; document.body.classList.add('reviewing');
+  showCard();
+}
+function rvMetaHtml(row) {
+  const cat = catById(rowCat(row));
+  const kind = R.practice ? 'Free practice' : row.srs ? 'Revision' : 'New clip';
+  const modeL = { listen: 'Listen → meaning', read: 'Read → meaning', speak: 'Meaning → Punjabi' }[R.mode];
+  return `${cat ? tagHtml(cat.name, cat.color) : ''}<span class="badge">${kind}</span><span>${modeL}</span><span style="margin-left:auto">${strengthHtml(row)}</span>`;
+}
+const TOUCH = matchMedia('(hover:none)').matches;
+const SMALL = () => matchMedia('(max-width:700px)').matches;
+function rvValHtml(row, c) { const h = cellHtml(row, c); return h || `<span class="add">${TOUCH ? 'tap' : 'click'} to add</span>`; }
+function rvBackHtml(row) {
+  const st = S.data.settings;
+  const cols = S.data.columns.filter(c => !c.hidden);
+  return `<div class="rv-fields">${cols.map(c => `<div class="rv-f" data-col="${c.id}"><div class="rv-l">${esc(c.name)}</div><div class="rv-v t-${c.type}${c.big ? ' big' : ''}${c.id === st.meaningCol ? ' key' : ''}" tabindex="0" dir="auto"${c.big ? ' lang="pa"' : ''}>${rvValHtml(row, c)}</div></div>`).join('')}</div>`
+    + (R.mode !== 'listen' && row.clip ? '<div class="rv-media" id="rvBackMedia" style="margin-top:14px"></div>' : '')
+    + (row.clip ? `<div class="rv-shadow"><b>Shadowing:</b><button class="btn sm" data-rv="orig">${I.play} Original</button><button class="btn sm" data-rv="myrec" id="myRecBtn">${I.mic} Record myself</button><button class="btn sm" data-rv="myplay" id="myPlayBtn" disabled>${I.play} Play mine</button></div>` : '');
+}
+async function showCard() {
+  stopReviewMedia();
+  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  const row = R.queue[R.i];
+  if (!row) return finishReview();
+  R.revealed = false;
+  const st = S.data.settings, prompt = row.v[st.promptCol], meaning = row.v[st.meaningCol];
+  const left = R.queue.length - R.i;
+  $('#rvCount').textContent = `${R.reviewed} done · ${left} to go`;
+  $('#rvBar').style.width = (R.reviewed / (R.reviewed + left) * 100) + '%';
+  $('#rvMeta').innerHTML = rvMetaHtml(row);
+  let front;
+  const useMedia = (R.mode === 'listen' && row.clip) || (R.mode === 'read' && !prompt && row.clip);
+  if (useMedia) front = `<div class="rv-media" id="rvFrontMedia"></div><p class="rv-ask">${R.mode === 'listen' ? 'Listen. What does it mean?' : 'No Punjabi text yet – listen instead. What does it mean?'}</p>`;
+  else if (R.mode === 'speak') front = `<div class="rv-big rv-meaning" dir="auto">${esc(meaning)}</div><p class="rv-ask">Say it in Punjabi out loud, then check.</p>`;
+  else front = `<div class="rv-big" lang="pa" dir="auto">${esc(prompt)}</div><p class="rv-ask">${R.mode === 'listen' ? 'No clip for this row – what does it mean?' : 'What does it mean?'}</p>`;
+  $('#rvFront').innerHTML = front;
+  $('#rvBack').hidden = true; $('#rvBack').innerHTML = '';
+  $('#rvActions').innerHTML = `<button class="btn primary reveal" data-rv="reveal">Show answer <span class="pill">Space</span></button>`;
+  if (useMedia) await mountMedia($('#rvFrontMedia'), row, R.autoplay);
+  $('#rvMain').scrollTop = 0;
+}
+async function mountMedia(host, row, autoplay) {
+  const isVid = row.clip.kind === 'video';
+  const m = document.createElement(isVid ? 'video' : 'audio');
+  m.preload = 'auto';
+  if (isVid) { m.className = 'rv-video'; m.controls = true; m.playsInline = true; }
+  bindWindow(m, () => row.clip.end != null ? { start: row.clip.start || 0, end: row.clip.end } : null);
+  try { m.src = await S.store.clipSrc(row.clip.file); } catch (e) { host.innerHTML = '<p class="muted">This clip’s file is missing.</p>'; return; }
+  m.playbackRate = m.defaultPlaybackRate = S.data.settings.speed;
+  if (row.clip.start) m.currentTime = row.clip.start;
+  host.innerHTML = '';
+  if (!isVid) {
+    host.innerHTML = `<button class="rv-play" data-rv="play" aria-label="Play clip">${I.play}</button><span class="muted" style="font-size:12.5px">${fmtDur(clipLen(row.clip))} · ${S.data.settings.speed}×</span>`;
+    const btn = host.firstElementChild;
+    m.addEventListener('play', () => { btn.classList.add('playing'); btn.innerHTML = I.pause; });
+    const off = () => { btn.classList.remove('playing'); btn.innerHTML = I.play; };
+    m.addEventListener('pause', off); m.addEventListener('ended', off);
+  }
+  host.append(m);
+  R.media = m; R.mediaRow = row;
+  if (autoplay) m.play().catch(() => {});
+}
+function rvReplay() {
+  const m = R.media; if (!m) return;
+  R.myAudio.pause();
+  m.currentTime = R.mediaRow.clip.start || 0; m.play().catch(() => {});
+}
+function rvToggle() { const m = R.media; if (!m) return; if (m.paused) rvReplay(); else m.pause(); }
+function stopReviewMedia() {
+  if (R.media) { R.media.pause(); R.media = null; }
+  if (R.myRec && R.myRec.active) R.myRec.cancel();
+  R.myAudio.pause(); if (R.myUrl) { URL.revokeObjectURL(R.myUrl); R.myUrl = null; }
+}
+async function reveal() {
+  if (R.revealed) return; R.revealed = true;
+  const row = R.queue[R.i];
+  $('#rvBack').innerHTML = rvBackHtml(row); $('#rvBack').hidden = false;
+  const lab = n => { if (R.practice) return n === 1 ? 'show again' : ''; if (n === 1) return 'again today'; return 'next in ' + fmtDays(schedule(row.srs, n).interval); };
+  $('#rvActions').innerHTML = [[1, 'Again', 'again'], [2, 'Hard', 'hard'], [3, 'Good', 'good'], [4, 'Easy', 'easy']]
+    .map(([n, l, c]) => `<button class="rate ${c}" data-rate="${n}"><kbd>${n}</kbd><b>${l}</b><small>${lab(n)}</small></button>`).join('');
+  if (document.activeElement) document.activeElement.blur();
+  const host = $('#rvBackMedia');
+  if (host) await mountMedia(host, row, true);
+}
+function rate(n) {
+  if (!R.revealed) return;
+  const row = R.queue[R.i], key = dateKey();
+  const day = S.data.stats.daily[key] || (S.data.stats.daily[key] = { r: 0, n: 0 });
+  day.r++;
+  if (!R.practice) {
+    if (!row.srs && !R.newCounted.has(row.id)) { day.n++; R.newCounted.add(row.id); }
+    row.srs = schedule(row.srs, n);
+  }
+  R.counts[n]++; R.reviewed++;
+  if (n === 1) R.queue.splice(Math.min(R.queue.length, R.i + 4), 0, row);
+  R.i++;
+  markDirty();
+  showCard();
+}
+function rvEdit(v) {
+  const row = R.queue[R.i], col = colById(v.closest('.rv-f').dataset.col);
+  if (!row || !col || col.type === 'checkbox' || v.classList.contains('editing')) return;
+  const old = row.v[col.id];
+  const ed = makeEditor(col, old, {
+    onCommit: val => { v.classList.remove('editing'); if (!same(val, old)) setVal(row, col, val); v.innerHTML = rvValHtml(row, col); },
+    onCancel: () => { v.classList.remove('editing'); v.innerHTML = rvValHtml(row, col); },
+  });
+  mountEditor(v, ed);
+}
+async function shadowRecord() {
+  const btn = $('#myRecBtn'); if (!btn) return;
+  if (R.myRec && R.myRec.active) { R.myRec.stop(); return; }
+  if (R.media) R.media.pause();
+  R.myAudio.pause();
+  const rec = R.myRec = new Recorder();
+  try { await rec.start({ max: MAX_SEC + 5, onTick: t => { btn.innerHTML = `${I.stop} Stop (${Math.round(t)} s)`; } }); }
+  catch (e) { toast(micError(e), 'err'); return; }
+  const res = await rec.done;
+  if (rec.cancelled || !$('#myRecBtn')) return;
+  btn.innerHTML = `${I.mic} Record again`;
+  if (R.myUrl) URL.revokeObjectURL(R.myUrl);
+  R.myUrl = URL.createObjectURL(res.blob); R.myAudio.src = R.myUrl;
+  $('#myPlayBtn').disabled = false;
+  R.myAudio.play().catch(() => {});
+}
+function playMine() { if (!R.myUrl) return; if (R.media) R.media.pause(); R.myAudio.currentTime = 0; R.myAudio.play().catch(() => {}); }
+function finishReview() {
+  stopReviewMedia();
+  const mins = Math.max(1, Math.round((Date.now() - R.t0) / 60000));
+  const tomorrow = S.data.rows.filter(r => r.srs && dayStart(r.srs.due) === addDays(dayStart(), 1)).length;
+  const dueLeft = S.data.rows.filter(isDue).length;
+  $('#rvMain').hidden = true; $('#rvDone').hidden = false;
+  $('#rvCount').textContent = `${R.reviewed} done`; $('#rvBar').style.width = '100%';
+  $('#rvDone').innerHTML = `<div class="done-card"><div class="done-art">ਸ਼ਾਬਾਸ਼!</div><h2 style="margin:6px 0 0">${R.reviewed ? 'Session complete' : 'Session ended'}</h2>
+    <div class="done-grid">${[1, 2, 3, 4].map(k => `<div><b>${R.counts[k]}</b><span>${['', 'Again', 'Hard', 'Good', 'Easy'][k]}</span></div>`).join('')}</div>
+    <p class="muted">${R.reviewed} answer${R.reviewed === 1 ? '' : 's'} in about ${mins} min${streak() ? ` · 🔥 ${streak()}-day streak` : ''}<br>${R.practice ? 'Free practice – schedules were not changed.' : `${tomorrow} clip${tomorrow === 1 ? '' : 's'} due tomorrow${dueLeft ? ` · ${dueLeft} still due today` : ''}.`}</p>
+    <div class="row">${dueLeft || S.data.rows.some(isNew) ? '<button class="btn" data-rv="more">Revise more…</button>' : ''}<button class="btn primary" data-rv="close">Back to my table</button></div></div>`;
+  $('#rvDone [data-rv=close]').focus();
+}
+function endReview() { if (R.reviewed) finishReview(); else closeReview(); }
+function closeReview() { stopReviewMedia(); $('#review').hidden = true; document.body.classList.remove('reviewing'); renderAll(); }
+
+/* ====================================================================
+   EVENTS
+   ==================================================================== */
+function wire() {
+  $('#searchIcon').outerHTML = I.search;
+  $('#btnRecord').innerHTML = `${I.mic}<span>Record</span>`;
+  $('#btnImport').innerHTML = `${I.upload}<span>Import</span>`;
+  $('#btnImport').title = 'Add audio or video files (you can also drag them onto the window)';
+  $('#btnMore').innerHTML = I.more;
+  if (TOUCH) $('#search').placeholder = 'Search Punjabi, meaning, notes…';
+  $('#btnMenu').innerHTML = I.menu;
+  // phones: don't filter the .zip pickers – files received via WhatsApp / Quick Share often have odd file types
+  if (isPhone()) { $('#mergeInput').removeAttribute('accept'); $('#restoreInput').removeAttribute('accept'); }
+  $('#installBar').onclick = e => {
+    if (e.target.closest('#installGo') && installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; renderInstallBar(); }); }
+    if (e.target.closest('#installX')) { try { localStorage.setItem('pc-install-hidden', '1'); } catch (er) { /* ignore */ } renderInstallBar(); }
+  };
+  $('#btnMenu').onclick = () => document.body.classList.toggle('drawer');
+  $('#drawerBg').onclick = () => document.body.classList.remove('drawer');
+  $('#sortSel').onchange = e => { const [col, dir] = e.target.value.split('|'); S.sort = col ? { col, dir: +dir || 1 } : { col: null, dir: 1 }; renderTable(); };
+  $('#btnAddCat').innerHTML = I.plus;
+  $('#btnColumns').innerHTML = `${I.columns}<span>Columns</span>`;
+  $('#btnFull').innerHTML = `${I.expand}<span>Full view</span>`; $('#btnFull').title = 'Show the whole table on the full screen';
+  $('#btnPrint').innerHTML = I.print;
+  $('#btnAddRow').innerHTML = `${I.plus}<span>Add row</span>`;
+  $('#rvExit').innerHTML = `${I.x}<span>End</span>`;
+  ['#recX', '#colX', '#rsX', '#setX', '#vidX', '#helpX'].forEach(s => { $(s).innerHTML = I.x; });
+  $('#empty').innerHTML = `<div class="empty-card"><div class="empty-art">ਸਤ ਸ੍ਰੀ ਅਕਾਲ</div><h2>Build your Punjabi clip library</h2>
+    <p>Record short clips (up to 15 seconds) or import audio/video files. Add the Gurmukhi text and meaning, sort them into categories, and revise with spaced repetition.</p>
+    <div class="row"><button class="btn primary" data-empty="rec">${I.mic}Record a clip</button><button class="btn" data-empty="import">${I.upload}Import files</button><button class="btn" data-empty="row">${I.plus}Add a text-only row</button></div>
+    <p class="muted" style="font-size:12.5px">${TOUCH ? 'Tip: in WhatsApp or My Files, long-press a voice note or audio file → Share → PunjabiClips.' : 'Tip: drag &amp; drop audio or video files anywhere on this window.'}</p></div>`;
+
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-close]'); if (c) { const d = c.closest('dialog'); d && d.close(); }
+  });
+  $('#btnRecord').onclick = () => openRecorder();
+  $('#btnImport').onclick = () => pickFiles();
+  $('#btnReview').onclick = () => openReviewSetup();
+  $('#btnAddRow').onclick = addRow;
+  $('#btnAddCat').onclick = () => openCategory();
+  $('#btnColumns').onclick = openColumns;
+  $('#btnFull').onclick = () => toggleFull(true);
+  $('#exitFull').onclick = () => toggleFull(false);
+  $('#btnPrint').onclick = () => window.print();
+  $('#empty').onclick = e => { const b = e.target.closest('[data-empty]'); if (!b) return; ({ rec: () => openRecorder(), import: () => pickFiles(), row: addRow })[b.dataset.empty](); };
+  $('#fileInput').onchange = e => { const row = S.pickRow; S.pickRow = null; if (e.target.files.length) importFiles(e.target.files, row); };
+  $('#restoreInput').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) restoreZip(f); };
+  $('#mergeInput').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) mergeFromZip(f); };
+  $('#btnMore').onclick = e => openMenu(e.currentTarget, [
+    { label: 'Columns…', icon: 'columns', fn: openColumns },
+    SMALL() ? null : { label: 'Full view (whole table)', icon: 'expand', fn: () => toggleFull(true) },
+    SMALL() ? null : { label: 'Print the table', icon: 'print', fn: () => window.print() },
+    { sep: true },
+    { label: 'Export table as CSV (Excel)', icon: 'csv', fn: exportCsv },
+    { label: 'Export library (.zip) – backup / send to other device', icon: 'zip', fn: exportZip },
+    { label: 'Merge from another device (.zip)…', icon: 'sync', fn: () => $('#mergeInput').click() },
+    { label: 'Restore a backup – replace everything…', icon: 'upload', fn: () => $('#restoreInput').click() },
+    S.store.mode === 'folder' ? { label: 'Open library folder', icon: 'folder', fn: () => S.store.openFolder() } : null,
+    installEvt ? { label: 'Install as an app on this device', icon: 'phone', fn: () => { installEvt.prompt(); installEvt = null; } } : null,
+    { sep: true },
+    { label: 'Settings…', icon: 'sliders', fn: openSettings },
+    { label: 'Help & shortcuts', icon: 'help', fn: () => { $('#helpStore').innerHTML = S.store.describe(); $('#dlgHelp').showModal(); } },
+  ]);
+
+  let st;
+  $('#search').oninput = e => { clearTimeout(st); st = setTimeout(() => { S.search = e.target.value; renderTable(); }, 120); };
+  $('#speed').onchange = $('#rvSpeed').onchange = e => {
+    const v = +e.target.value; S.data.settings.speed = v; markDirty(); applyPrefs();
+    player.playbackRate = v; if (R.media) R.media.playbackRate = v;
+  };
+  $('#fontUp').onclick = () => { S.data.settings.fontScale = Math.min(1.8, +(S.data.settings.fontScale + 0.1).toFixed(1)); markDirty(); applyPrefs(); };
+  $('#fontDown').onclick = () => { S.data.settings.fontScale = Math.max(0.8, +(S.data.settings.fontScale - 0.1).toFixed(1)); markDirty(); applyPrefs(); };
+
+  // sidebar
+  $('.sidebar').addEventListener('click', e => {
+    if (e.target.closest('[data-view],#sideExport,#sideMerge')) document.body.classList.remove('drawer');
+    const m = e.target.closest('[data-catmenu]');
+    if (m) { const cat = catById(m.dataset.catmenu); return openMenu(m, [{ label: 'Rename / colour…', icon: 'edit', fn: () => openCategory(cat) }, { label: 'Revise this category', icon: 'repeat', fn: () => { setView({ type: 'cat', id: cat.id }); openReviewSetup(); } }, { sep: true }, { label: 'Delete category…', icon: 'trash', danger: true, fn: () => { openCategory(cat); $('#catDelete').click(); } }]); }
+    const n = e.target.closest('[data-view]');
+    if (n) return setView(n.dataset.view === 'cat' ? { type: 'cat', id: n.dataset.id } : { type: n.dataset.view });
+    if (e.target.closest('#sideOpenFolder')) return S.store.openFolder();
+    if (e.target.closest('#sideExport')) return exportZip();
+    if (e.target.closest('#sideMerge')) return $('#mergeInput').click();
+  });
+
+  // table header
+  $('#thead').addEventListener('pointerdown', e => { const r = e.target.closest('[data-resize]'); if (r) startResize(e, r.dataset.resize); });
+  $('#thead').addEventListener('click', e => {
+    if (e.target.closest('[data-act=addcol]')) { openColumns(); setTimeout(() => $('#newColName').focus(), 50); return; }
+    if (e.target.id === 'selAll') { const on = e.target.checked; S.lastRows.forEach(r => on ? S.selected.add(r.id) : S.selected.delete(r.id)); renderTable(); return; }
+    if (e.target.closest('.resizer') || Date.now() - (S.justResized || 0) < 300) return;
+    const th = e.target.closest('[data-sort]'); if (!th) return;
+    const id = th.dataset.sort;
+    S.sort = S.sort.col !== id ? { col: id, dir: 1 } : S.sort.dir === 1 ? { col: id, dir: -1 } : { col: null, dir: 1 };
+    renderTable();
+  });
+
+  // table body
+  const tb = $('#tbody');
+  tb.addEventListener('click', e => {
+    const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+    const row = rowById(tr.dataset.id); if (!row) return;
+    const a = e.target.closest('[data-act]');
+    if (a) {
+      const act = a.dataset.act;
+      if (act === 'play') playRow(row);
+      else if (act === 'rec') openRecorder(row);
+      else if (act === 'file') pickFiles(row);
+      else if (act === 'clipmenu') clipMenu(a, row);
+      else if (act === 'rowmenu') rowMenu(a, row);
+      return;
+    }
+    if (e.target.matches('input.rowcheck, input.cb')) return;
+    const td = e.target.closest('td.cell'); if (td) startEdit(td);
+  });
+  tb.addEventListener('change', e => {
+    const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+    const row = rowById(tr.dataset.id);
+    if (e.target.matches('input.rowcheck')) {
+      e.target.checked ? S.selected.add(row.id) : S.selected.delete(row.id);
+      tr.classList.toggle('sel', e.target.checked); renderBulk();
+      $('#selAll').checked = S.lastRows.length > 0 && S.lastRows.every(r => S.selected.has(r.id));
+    } else if (e.target.matches('input.cb')) setVal(row, colById(e.target.closest('td').dataset.col), e.target.checked);
+  });
+  tb.addEventListener('keydown', e => {
+    const td = e.target.closest('td.cell');
+    if (!td || td.classList.contains('editing') || e.target !== td) return;
+    const row = rowById(td.parentElement.dataset.id), col = colById(td.dataset.col);
+    const toggle = () => { setVal(row, col, !row.v[col.id]); td.innerHTML = cellHtml(row, col); };
+    if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); col.type === 'checkbox' ? toggle() : startEdit(td); }
+    else if (e.key === ' ' && col.type === 'checkbox') { e.preventDefault(); toggle(); }
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && col.type !== 'checkbox') { e.preventDefault(); setVal(row, col, ''); td.innerHTML = cellHtml(row, col); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); navFrom(td, e.key === 'ArrowDown' ? 'down' : 'up', false); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); navFrom(td, e.key === 'ArrowRight' ? 'next' : 'prev', false); }
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && /^(text|longtext|number)$/.test(col.type)) { e.preventDefault(); startEdit(td, e.key); }
+  });
+
+  // bulk
+  $('#bulkBar').addEventListener('click', async e => {
+    const b = e.target.closest('[data-bulk]'); if (!b) return;
+    const ids = [...S.selected];
+    switch (b.dataset.bulk) {
+      case 'clear': S.selected.clear(); renderTable(); break;
+      case 'reset': if (await ask({ title: `Reset progress for ${ids.length} clips?`, message: 'They will count as new again.', ok: 'Reset', danger: true })) resetRows(ids); break;
+      case 'delete': if (await ask({ title: `Delete ${ids.length} row${ids.length === 1 ? '' : 's'}?`, message: 'Their clips are deleted too. You can undo for a few seconds.', ok: 'Delete', danger: true })) deleteRows(new Set(ids)); break;
+      case 'review': openReviewSetup({ selected: ids }); break;
+      case 'cat': {
+        const cc = catCol();
+        const apply = id => { ids.forEach(i => { const r = rowById(i); if (r) putVal(r, cc.id, id); }); markDirty(); renderAll(); toast(`Category updated for ${ids.length} row${ids.length === 1 ? '' : 's'}`); };
+        openMenu(b, [...S.data.categories.map(c => ({ label: c.name, html: `<i class="dot" style="--c:${c.color}"></i>`, fn: () => apply(c.id) })), { sep: true },
+          { label: 'New category…', icon: 'plus', fn: async () => { const n = (await ask({ title: 'New category', input: '', placeholder: 'Name', ok: 'Create' }) || '').trim(); if (n) apply(addCategory(n).id); } },
+          { label: 'No category', icon: 'x', fn: () => apply('') }]);
+      }
+    }
+  });
+
+  // columns dialog
+  const cl = $('#colList');
+  cl.addEventListener('input', e => {
+    const c = colById(e.target.closest('.colrow').dataset.id);
+    if (e.target.matches('.cm-name')) { c.name = e.target.value; touchSchema(); markDirty(); renderTable(); }
+  });
+  cl.addEventListener('change', async e => {
+    const c = colById(e.target.closest('.colrow').dataset.id);
+    if (e.target.matches('.cm-type')) { convertType(c, e.target.value); renderColList(); }
+    else if (e.target.matches('.cm-vis')) c.hidden = !e.target.checked;
+    else if (e.target.matches('.cm-big')) c.big = e.target.checked;
+    else if (e.target.matches('.cm-opts')) c.options = [...new Set(e.target.value.split(/[,،\n]/).map(s => s.trim()).filter(Boolean))];
+    else if (e.target.matches('.cm-name') && !c.name.trim()) { c.name = 'Column'; e.target.value = c.name; }
+    else return;
+    touchSchema(); markDirty(); renderTable();
+  });
+  cl.addEventListener('click', async e => {
+    const b = e.target.closest('[data-cm]'); if (!b) return;
+    const cols = S.data.columns, id = b.closest('.colrow').dataset.id, i = cols.findIndex(c => c.id === id);
+    if (b.dataset.cm === 'up' && i > 0) [cols[i - 1], cols[i]] = [cols[i], cols[i - 1]];
+    else if (b.dataset.cm === 'down' && i < cols.length - 1) [cols[i + 1], cols[i]] = [cols[i], cols[i + 1]];
+    else if (b.dataset.cm === 'del') {
+      const c = cols[i], used = S.data.rows.filter(r => r.v[c.id] != null && r.v[c.id] !== '').length;
+      if (!await ask({ title: `Delete the “${c.name}” column?`, message: used ? `${used} row${used === 1 ? ' has' : 's have'} something in it – that text will be deleted. (Tip: you can hide a column instead.)` : 'It is empty.', ok: 'Delete column', danger: true })) return;
+      cols.splice(i, 1); S.data.deleted.cols[c.id] = Date.now(); S.data.rows.forEach(r => { delete r.v[c.id]; if (r.t) delete r.t[c.id]; });
+      const tc = textCols(); const st = S.data.settings;
+      if (st.promptCol === c.id) st.promptCol = (tc[0] || {}).id || ''; if (st.meaningCol === c.id) st.meaningCol = (tc[1] || tc[0] || {}).id || '';
+    }
+    touchSchema(); markDirty(); renderColList(); renderTable();
+  });
+  $('#newColType').onchange = e => { $('#newColOpts').hidden = e.target.value !== 'select'; };
+  const addCol = () => {
+    const name = $('#newColName').value.trim(); if (!name) { $('#newColName').focus(); return; }
+    const type = $('#newColType').value;
+    const options = type === 'select' ? [...new Set($('#newColOpts').value.split(/[,،\n]/).map(s => s.trim()).filter(Boolean))] : [];
+    S.data.columns.push({ id: uid('c_'), name, type, options, width: type === 'longtext' ? 240 : type === 'checkbox' ? 110 : type === 'number' ? 120 : 180, hidden: false, big: false });
+    $('#newColName').value = ''; $('#newColOpts').value = ''; touchSchema();
+    markDirty(); renderColList(); renderTable(); toast(`Column “${name}” added`);
+    $('#colList').lastElementChild.scrollIntoView({ block: 'nearest' });
+  };
+  $('#newColAdd').onclick = addCol;
+  $('#newColName').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); addCol(); } };
+  $('#optShowSrs').onchange = e => { S.data.settings.showSrs = e.target.checked; markDirty(); renderTable(); };
+
+  // settings dialog
+  const setNum = (sel, key, min, max) => { $(sel).onchange = e => { S.data.settings[key] = Math.max(min, Math.min(max, Math.round(+e.target.value || 0))); e.target.value = S.data.settings[key]; markDirty(); renderAll(); }; };
+  setNum('#setNew', 'newPerDay', 0, 999); setNum('#setMax', 'maxInterval', 7, 3650);
+  $('#setPrompt').onchange = e => { S.data.settings.promptCol = e.target.value; markDirty(); };
+  $('#setMeaning').onchange = e => { S.data.settings.meaningCol = e.target.value; markDirty(); };
+  $('#setAuto').onchange = e => { S.data.settings.autoplay = e.target.checked; markDirty(); };
+  $('#setDevice').onchange = e => { S.data.device.name = e.target.value.trim().slice(0, 40); markDirty(); };
+  $('#setSrs').onchange = e => { S.data.settings.showSrs = e.target.checked; markDirty(); renderTable(); };
+
+  // record dialog
+  $('#recBtn').onclick = recToggle;
+  $('#recAgain').onclick = recToggle;
+  $('#recSave').onclick = () => recSave(false);
+  $('#recSaveNext').onclick = () => recSave(true);
+  $('#dlgRecord').addEventListener('keydown', e => { if (e.key === ' ' && !e.target.matches('input,textarea,select,button')) { e.preventDefault(); recToggle(); } if (e.key === ' ' && e.target.id === 'recBtn') { e.preventDefault(); recToggle(); } });
+  $('#dlgRecord').addEventListener('close', () => { if (RD.rec && RD.rec.active) RD.rec.cancel(); $('#recAudio').pause(); });
+
+  // video dialog
+  const v = $('#videoEl');
+  bindWindow(v, () => v._win);
+  $('#dlgVideo').addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });
+
+  // review setup
+  $('#dlgReview').addEventListener('change', e => {
+    if (e.target.closest('#rsScope')) { e.target.checked ? RS.cats.add(e.target.value) : RS.cats.delete(e.target.value); }
+    updateSetupSummary();
+  });
+  $('#rsNew').oninput = updateSetupSummary;
+  $('#rsStart').onclick = startFromSetup;
+
+  // review screen
+  $('#review').addEventListener('click', e => {
+    const rb = e.target.closest('[data-rate]'); if (rb) return rate(+rb.dataset.rate);
+    const b = e.target.closest('[data-rv]');
+    if (b) {
+      switch (b.dataset.rv) {
+        case 'play': return rvToggle();
+        case 'orig': return rvReplay();
+        case 'reveal': return reveal();
+        case 'myrec': return shadowRecord();
+        case 'myplay': return playMine();
+        case 'exit': return endReview();
+        case 'close': return closeReview();
+        case 'more': closeReview(); return openReviewSetup();
+      }
+    }
+    const val = e.target.closest('.rv-v'); if (val && !e.target.matches('input.cb')) rvEdit(val);
+  });
+  $('#review').addEventListener('change', e => {
+    if (e.target.matches('.rv-v input.cb')) setVal(R.queue[R.i], colById(e.target.closest('.rv-f').dataset.col), e.target.checked);
+  });
+
+  // keyboard
+  document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
+    const typing = e.target.matches && e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable]');
+    if (!$('#menu').hidden && e.key === 'Escape') { closeMenu(); return; }
+    if (!$('#review').hidden) {
+      if (typing) return;
+      if (!$('#rvDone').hidden) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); closeReview(); } return; }
+      if (e.key === ' ' || e.key === 'Enter') { if (e.target.closest && e.target.closest('.rv-v')) { e.preventDefault(); rvEdit(e.target.closest('.rv-v')); return; } e.preventDefault(); R.revealed ? rvReplay() : reveal(); }
+      else if (/^[1-4]$/.test(e.key) && R.revealed) { e.preventDefault(); rate(+e.key); }
+      else if (e.key === 'r' || e.key === 'R') rvReplay();
+      else if ((e.key === 'm' || e.key === 'M') && R.revealed) shadowRecord();
+      else if (e.key === 'Escape') endReview();
+      return;
+    }
+    if (typing) return;
+    if (e.key === '/') { e.preventDefault(); $('#search').focus(); }
+    else if (e.key === 'Escape' && document.body.classList.contains('full')) toggleFull(false);
+  });
+
+  // drag & drop
+  let depth = 0;
+  const hasFiles = e => [...((e.dataTransfer && e.dataTransfer.types) || [])].includes('Files');
+  addEventListener('dragenter', e => { if (!hasFiles(e)) return; depth++; $('#drop').hidden = false; });
+  addEventListener('dragleave', e => { if (!hasFiles(e)) return; if (--depth <= 0) { depth = 0; $('#drop').hidden = true; } });
+  addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+  addEventListener('drop', e => {
+    if (!hasFiles(e)) return; e.preventDefault(); depth = 0; $('#drop').hidden = true;
+    if (!$('#review').hidden || document.querySelector('dialog[open]')) return;
+    const tr = e.target.closest && e.target.closest('#tbody tr[data-id]');
+    const onClip = e.target.closest && e.target.closest('td.c-clip');
+    importFiles(e.dataTransfer.files, tr && onClip && e.dataTransfer.files.length === 1 ? rowById(tr.dataset.id) : null);
+  });
+}
+
+/* ====================================================================
+   START
+   ==================================================================== */
+async function init() {
+  try {
+    S.store = await pickStore();
+    const doc = await S.store.load();
+    S.data = normalizeData(doc);
+    if (!doc) markDirty();
+  } catch (e) {
+    document.querySelector('.layout').innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-card"><h2>Your library could not be opened</h2><p>${esc(e.message)}</p><p>Nothing was changed. Close this tab, fix the problem (or copy a file from the <b>backups</b> folder over <b>data.json</b>) and start the app again.</p></div></div>`;
+    $('#modeLine').lastElementChild.textContent = 'Error';
+    return;
+  }
+  const ml = $('#modeLine');
+  ml.firstElementChild.classList.toggle('browser', S.store.mode === 'browser');
+  ml.lastElementChild.textContent = S.store.mode === 'folder' ? 'Saved to a folder on this PC' : 'Saved in this browser';
+  ml.title = S.store.mode === 'folder' ? S.store.info.library : 'Browser-only mode';
+  wire();
+  renderAll();
+  setSaveState(S.data.rows.length ? 'All changes saved' : '');
+  // phone / web copy: cache the app so it opens with no internet
+  if (S.store.mode === 'browser' && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  renderInstallBar();
+  takeShared().catch(e => toast('Could not open the shared file: ' + e.message, 'err'));
+}
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (S.data) renderInstallBar(); });
+addEventListener('appinstalled', () => { installEvt = null; if (S.data) renderInstallBar(); toast('Installed! From now on open PunjabiClips from its icon on your home screen.', { timeout: 8000 }); });
+function renderInstallBar() {
+  const bar = $('#installBar');
+  const standalone = matchMedia('(display-mode: standalone)').matches;
+  let dismissed = false; try { dismissed = localStorage.getItem('pc-install-hidden') === '1'; } catch (e) { /* ignore */ }
+  if (S.store.mode !== 'browser' || standalone || dismissed || !window.isSecureContext || location.protocol === 'file:' || !(installEvt || isPhone())) { bar.hidden = true; return; }
+  bar.hidden = false;
+  bar.innerHTML = installEvt
+    ? `<span>${I.phone}<span><b>Install PunjabiClips on this phone</b> – it then opens from your home screen and works without internet.</span></span><button class="btn sm primary" id="installGo">Install</button><button class="ib" id="installX" aria-label="Hide">${I.x}</button>`
+    : `<span>${I.phone}<span>To use this without internet, install it: tap Chrome’s <b>⋮</b> menu → <b>Add to Home screen</b> → <b>Install</b>.</span></span><button class="ib" id="installX" aria-label="Hide">${I.x}</button>`;
+}
+/* Things shared to PunjabiClips from Android's Share menu (a sync .zip, voice notes, audio/video) */
+async function takeShared() {
+  if (!/[?&]shared=/.test(location.search) || !window.caches) return;
+  history.replaceState(null, '', location.pathname);
+  const cache = await caches.open('punjabiclips-shared'), files = [];
+  for (const k of await cache.keys()) {
+    const r = await cache.match(k); if (!r) continue;
+    const b = await r.blob();
+    files.push(new File([b], decodeURIComponent(r.headers.get('X-Name') || 'shared'), { type: r.headers.get('Content-Type') || b.type || '' }));
+    await cache.delete(k);
+  }
+  if (!files.length) return toast('Nothing was received from the Share menu – please try again.', 'err');
+  const isZip = f => /\.zip$/i.test(f.name) || /zip/i.test(f.type);
+  for (const z of files.filter(isZip)) await mergeFromZip(z);
+  const media = files.filter(f => !isZip(f));
+  if (media.length) await importFiles(media);
+}
+init();
+</script>
+</body>
+</html>
